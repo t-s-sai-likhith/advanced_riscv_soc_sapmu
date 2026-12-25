@@ -1,0 +1,187 @@
+00000000:  20001137        li   sp, STACK_TOP
+00000004:  00010113    
+00000008:  000003b7        la   t2, trap_handler
+0000000c:  18c38393    
+00000010:  30539073        csrw mtvec, t2
+00000014:  20000437        li   s0, DMEM_BASE
+00000018:  00040413    
+0000001c:  10042023        sw   zero, TICKS(s0)
+00000020:  656d7537        print "Timer ISR test: timer every 500 clocks\n"
+00000024:  95450513    
+00000028:  1e8000ef    
+0000002c:  53492537    
+00000030:  07250513    
+00000034:  1dc000ef    
+00000038:  65742537    
+0000003c:  05250513    
+00000040:  1d0000ef    
+00000044:  203a7537    
+00000048:  47350513    
+0000004c:  1c4000ef    
+00000050:  656d7537    
+00000054:  97450513    
+00000058:  1b8000ef    
+0000005c:  76652537    
+00000060:  07250513    
+00000064:  1ac000ef    
+00000068:  20797537    
+0000006c:  26550513    
+00000070:  1a0000ef    
+00000074:  20303537    
+00000078:  03550513    
+0000007c:  194000ef    
+00000080:  636f7537    
+00000084:  c6350513    
+00000088:  188000ef    
+0000008c:  000a7537    
+00000090:  36b50513    
+00000094:  17c000ef    
+00000098:  400043b7        li   t2, INTC_BASE                  # INTC: enable timer source
+0000009c:  00038393    
+000000a0:  00100a93        li   s5, 1 << IRQ_TIMER
+000000a4:  0153a023        sw   s5, INTC_IER(t2)
+000000a8:  400033b7        li   t2, TIMER_BASE                 # timer: periodic, irq enabled
+000000ac:  00038393    
+000000b0:  1f300a93        li   s5, 499
+000000b4:  0153a023        sw   s5, TIMER_LOAD(t2)
+000000b8:  00700a93        li   s5, TIMER_EN | TIMER_RELOAD | TIMER_IE
+000000bc:  0153a423        sw   s5, TIMER_CTRL(t2)
+000000c0:  00001ab7        li   s5, MIE_MEIE                   # CPU: enable external interrupts
+000000c4:  800a8a93    
+000000c8:  304a9073        csrw mie, s5
+000000cc:  30046073        csrsi mstatus, MSTATUS_MIE
+000000d0:  00000913        li   s2, 0                          # main-loop work counter
+000000d4:  00190913        addi s2, s2, 1                      # "useful work" between interrupts
+000000d8:  10042983        lw   s3, TICKS(s0)
+000000dc:  00500a13        li   s4, WANTED
+000000e0:  ff49cae3        blt  s3, s4, main_loop
+000000e4:  30047073        csrci mstatus, MSTATUS_MIE          # stop
+000000e8:  400033b7        li   t2, TIMER_BASE
+000000ec:  00038393    
+000000f0:  0003a423        sw   zero, TIMER_CTRL(t2)
+000000f4:  656d7537        print "Timer interrupts: "
+000000f8:  95450513    
+000000fc:  114000ef    
+00000100:  6e692537    
+00000104:  07250513    
+00000108:  108000ef    
+0000010c:  72726537    
+00000110:  57450513    
+00000114:  0fc000ef    
+00000118:  73747537    
+0000011c:  07550513    
+00000120:  0f0000ef    
+00000124:  00002537    
+00000128:  03a50513    
+0000012c:  0e4000ef    
+00000130:  10042503        lw   a0, TICKS(s0)
+00000134:  108000ef        jal  ra, put_dec
+00000138:  00000537        print "\n"
+0000013c:  00a50513    
+00000140:  0d0000ef    
+00000144:  10042983        lw   s3, TICKS(s0)
+00000148:  00500a13        li   s4, WANTED
+0000014c:  03499263        bne  s3, s4, fail
+00000150:  02090063        beqz s2, fail                       # main loop must have run too
+00000154:  53534537        print "PASS\n"
+00000158:  15050513    
+0000015c:  0b4000ef    
+00000160:  00000537    
+00000164:  00a50513    
+00000168:  0a8000ef    
+0000016c:  0000006f        j    done
+00000170:  4c494537        print "FAIL\n"
+00000174:  14650513    
+00000178:  098000ef    
+0000017c:  00000537    
+00000180:  00a50513    
+00000184:  08c000ef    
+00000188:  fe5ff06f        j    done
+0000018c:  ff410113        addi sp, sp, -12
+00000190:  00512023        sw   t0, 0(sp)
+00000194:  00612223        sw   t1, 4(sp)
+00000198:  00712423        sw   t2, 8(sp)
+0000019c:  342022f3        csrr t0, mcause
+000001a0:  fc02d8e3        bgez t0, fail                       # an exception here is a bug
+000001a4:  400042b7        li   t0, INTC_BASE
+000001a8:  00028293    
+000001ac:  00c2a303        lw   t1, INTC_IVR(t0)               # which source?
+000001b0:  01f37313        andi t1, t1, 31
+000001b4:  00000393        li   t2, IRQ_TIMER
+000001b8:  02731463        bne  t1, t2, isr_exit
+000001bc:  400032b7        li   t0, TIMER_BASE                 # clear the cause at the source
+000001c0:  00028293    
+000001c4:  00100313        li   t1, 1
+000001c8:  0062a623        sw   t1, TIMER_STATUS(t0)
+000001cc:  200002b7        li   t0, DMEM_BASE                  # counter++
+000001d0:  00028293    
+000001d4:  1002a303        lw   t1, TICKS(t0)
+000001d8:  00130313        addi t1, t1, 1
+000001dc:  1062a023        sw   t1, TICKS(t0)
+000001e0:  00012283        lw   t0, 0(sp)
+000001e4:  00412303        lw   t1, 4(sp)
+000001e8:  00812383        lw   t2, 8(sp)
+000001ec:  00c10113        addi sp, sp, 12
+000001f0:  30200073        mret
+000001f4:  400002b7        li   t0, UART_BASE
+000001f8:  00028293    
+000001fc:  0082ae03        lw   t3, UART_STATUS(t0)
+00000200:  001e7e13        andi t3, t3, UART_TX_FULL
+00000204:  fe0e1ce3        bnez t3, putc_wait
+00000208:  00a2a023        sw   a0, UART_TX_DATA(t0)
+0000020c:  00008067        ret
+00000210:  ffc10113        addi sp, sp, -4
+00000214:  00112023        sw   ra, 0(sp)
+00000218:  00050313        mv   t1, a0
+0000021c:  0ff37513        andi a0, t1, 0xFF
+00000220:  00050863        beqz a0, putw_done
+00000224:  fd1ff0ef        jal  ra, putc
+00000228:  00835313        srli t1, t1, 8
+0000022c:  fe0318e3        bnez t1, putw_loop
+00000230:  00012083        lw   ra, 0(sp)
+00000234:  00410113        addi sp, sp, 4
+00000238:  00008067        ret
+0000023c:  ffc10113        addi sp, sp, -4
+00000240:  00112023        sw   ra, 0(sp)
+00000244:  00050313        mv   t1, a0
+00000248:  00000e93        li   t4, 0                          # hundreds
+0000024c:  06400293        li   t0, 100
+00000250:  00534863        blt  t1, t0, pd_tens_start
+00000254:  f9c30313        addi t1, t1, -100
+00000258:  001e8e93        addi t4, t4, 1
+0000025c:  ff1ff06f        j    pd_100
+00000260:  000e8663        beqz t4, pd_no_hundreds
+00000264:  030e8513        addi a0, t4, '0'
+00000268:  f8dff0ef        jal  ra, putc
+0000026c:  000e8293        mv   t0, t4                         # remember if hundreds were printed
+00000270:  00000e93        li   t4, 0                          # tens
+00000274:  00a00e13        li   t3, 10
+00000278:  01c34863        blt  t1, t3, pd_tens_out
+0000027c:  ff630313        addi t1, t1, -10
+00000280:  001e8e93        addi t4, t4, 1
+00000284:  ff1ff06f        j    pd_10
+00000288:  00029463        bnez t0, pd_print_tens              # 1x0 must print the 0 in the middle
+0000028c:  000e8663        beqz t4, pd_ones
+00000290:  030e8513        addi a0, t4, '0'
+00000294:  f61ff0ef        jal  ra, putc
+00000298:  03030513        addi a0, t1, '0'
+0000029c:  f59ff0ef        jal  ra, putc
+000002a0:  00012083        lw   ra, 0(sp)
+000002a4:  00410113        addi sp, sp, 4
+000002a8:  00008067        ret
+000002ac:  ffc10113        addi sp, sp, -4
+000002b0:  00112023        sw   ra, 0(sp)
+000002b4:  00050313        mv   t1, a0
+000002b8:  00800e93        li   t4, 8                          # 8 digits
+000002bc:  01c35513        srli a0, t1, 28                     # top nibble
+000002c0:  00431313        slli t1, t1, 4
+000002c4:  00a00293        li   t0, 10
+000002c8:  00554463        blt  a0, t0, ph_digit
+000002cc:  00750513        addi a0, a0, 7                      # 'A' - '0' - 10
+000002d0:  03050513        addi a0, a0, '0'
+000002d4:  f21ff0ef        jal  ra, putc
+000002d8:  fffe8e93        addi t4, t4, -1
+000002dc:  fe0e90e3        bnez t4, ph_loop
+000002e0:  00012083        lw   ra, 0(sp)
+000002e4:  00410113        addi sp, sp, 4
+000002e8:  00008067        ret

@@ -1,0 +1,102 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Oct 17 18:17:00 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/eval_bms_tb_snap/xsim_script.tcl
+# xsim {eval_bms_tb_snap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[     24.8 us] NODE> $BOOT,bms*EE80   <CRC OK>
+[    105.7 us] NODE> $BMS,0,S,5000,3700,3700,0,0,250,0,0*1834   <CRC OK>
+[   150.0 us] ... bms=1 sec=-1 nak=0 ecc=0
+[    228.1 us] NODE> $BMS,1,S,5000,3700,3700,0,0,258,0,0*89D4   <CRC OK>
+[    228.1 us] GATEWAY> S
+[   300.0 us] ... bms=2 sec=-1 nak=0 ecc=0
+[    331.7 us] NODE> $BMS,2,A,5003,3700,3700,0,500,266,0,0*774B   <CRC OK>
+[    331.7 us] GATEWAY> W5000
+[    363.9 us] NODE> $STAT,A,5003,0*5BA6   <CRC OK>
+[   450.0 us] ... bms=3 sec=-1 nak=0 ecc=0
+[    503.2 us] NODE> $BMS,3,A,4963,3590,3650,60,-5000,274,127,0*7BB5   <CRC OK>
+[    503.2 us] GATEWAY> E
+[    530.5 us] NODE> $NAK,locked*721F   <CRC OK>
+[   600.0 us] ... bms=4 sec=-1 nak=1 ecc=0
+[    670.4 us] NODE> $BMS,4,A,4923,3540,3600,60,-5000,282,127,0*2301   <CRC OK>
+[    689.8 us] NODE> $ECC,1*8BD0   <CRC OK>
+[   750.0 us] ... bms=5 sec=-1 nak=1 ecc=1
+[    828.9 us] NODE> $BMS,5,A,4883,3490,3550,60,-5000,290,127,0*6B51   <CRC OK>
+[    828.9 us] GATEWAY> DAAAAAAAAAAAAAAAAAAAA
+[   900.0 us] ... bms=6 sec=-1 nak=1 ecc=1
+[    951.9 us] NODE> $BMS,6,A,4843,3440,3500,60,-5000,298,127,0*B7BD   <CRC OK>
+[    971.2 us] NODE> $SEC,1*C099   <CRC OK>
+[   1025.9 us] NODE> SECURITY: attack blocked, running
+[   1045.3 us] NODE> $SEC,2*C1D9   <CRC OK>
+[  1050.0 us] ... bms=7 sec=2 nak=1 ecc=1
+[   1100.0 us] NODE> SECURITY: attack blocked, running
+[  1200.0 us] ... bms=7 sec=2 nak=1 ecc=1
+[   1233.0 us] NODE> $BMS,7,A,4874,3850,3940,90,4000,306,8,0*D53C   <CRC OK>
+[  1350.0 us] ... bms=8 sec=2 nak=1 ecc=1
+[   1369.9 us] NODE> $BMS,8,A,4905,4000,4180,180,4000,314,8,0*0D97   <CRC OK>
+[  1500.0 us] ... bms=9 sec=2 nak=1 ecc=1
+[   1507.0 us] NODE> $BMS,9,A,4936,4150,4420,270,4000,322,8,1*3C97   <CRC OK>
+[   1648.5 us] NODE> $BMS,10,F,4967,4300,4660,360,4000,330,8,17*4DC5   <CRC OK>
+[  1650.0 us] ... bms=11 sec=2 nak=1 ecc=1
+[   1779.6 us] NODE> $BMS,11,F,4967,4180,4250,70,0,338,8,17*14B9   <CRC OK>
+[  1800.0 us] ... bms=12 sec=2 nak=1 ecc=1
+[   1910.6 us] NODE> $BMS,12,F,4967,4180,4230,50,0,346,8,17*AE4A   <CRC OK>
+[  1950.0 us] ... bms=13 sec=2 nak=1 ecc=1
+[   2038.8 us] NODE> $BMS,13,F,4967,4100,4100,0,0,354,0,16*0C9C   <CRC OK>
+[   2093.2 us] NODE> $SUM,14,49*47D9   <CRC OK>
+[  2100.0 us] ... bms=14 sec=2 nak=1 ecc=1
+[   2101.3 us] NODE> DONE
+EVAL bms cycles 210118
+EVAL bms core_edges 159208
+EVAL bms sleep_cycles 50910
+EVAL bms gated_cycles 50910
+EVAL bms wake_count 14
+EVAL bms instructions 147454
+EVAL bms interrupts 44
+EVAL bms irq_latency_avg_x10 267
+EVAL bms irq_latency_max 1160
+EVAL bms round_to_contactor_cycles 1979
+EVAL bms crc_errors 0
+EVAL bms frames 21
+[  2250.0 us] ... bms=14 sec=2 nak=1 ecc=1
+
+==========================================================================
+ APPLICATION 2: EV battery management system (8 cells)
+==========================================================================
+   st  S   soc  vmin  vmax  imbl   curr  tmp   bal   flg
+    0 S  5000  3700  3700      0      0 250  0x000 0x000
+  1   S  5000  3700  3700      0      0 258  0x000 0x000
+  2   A  5003  3700  3700      0 500    266  0x000 0x000
+  3   A  4963  3590  3650  60    -5000  274  0x7f  0x000
+  4   A  4923  3540  3600  60    -5000  282  0x7f  0x000
+  5   A  4883  3490  3550  60    -5000  290  0x7f  0x000
+  6   A  4843  3440  3500  60    -5000  298  0x7f  0x000
+  7   A  4874  3850  3940  90    4000   306  0x8   0x000
+  8   A  4905  4000  4180  180   4000   314  0x8   0x000
+  9   A  4936  4150  4420  270   4000   322  0x8   0x1  
+  10  F  4967  4300  4660  360   4000   330  0x8   0x11 
+  11  F  4967  4180  4250  70         0 338  0x8   0x11 
+  12  F  4967  4180  4230  50         0 346  0x8   0x11 
+  13  F  4967  4100  4100      0      0 354  0x000 0x10 
+--------------------------------------------------------------------------
+  contactor opened   : YES
+  fault -> contactor : opened in round 10 before the fault telemetry was sent (safe)
+  round 10 start -> contactor open : 19790 ns, contactor open -> fault frame : 94820 ns
+METRIC bms_round_to_contactor_ns 19790
+  boot / status / sum: ok / ok / ok
+  limit change       : rejected ($NAK) (locked over-voltage limit protected)
+  ECC self-test      : ok ($ECC) (corrections = 1)
+  attack blocked     : YES ($SEC) (sec faults = 2)
+  CRC on all frames  : 21 checked, 0 bad
+==========================================================================
+ RESULT : PASS
+$finish called at time : 2250001 ns : File "testbench_codes/app/app_bms_tb.v" Line 323
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Oct 17 18:17:04 2026...

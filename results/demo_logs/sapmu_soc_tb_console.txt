@@ -1,0 +1,50 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Oct 17 18:17:33 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sapmu_soc_tb_snap/xsim_script.tcl
+# xsim {sapmu_soc_tb_snap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+
+==========================================================
+ SAPMU SoC integration test (sapmu_soc.s)
+==========================================================
+A NORMAL ok
+B WARNING ok
+KEY?
+C UART ok
+STP?
+D ESTOP ok
+E NORMAL ok
+cyc N/W/C 00002018 00001CAD 00000029
+PASS
+
+----------------------------------------------------------
+ timer intervals : 4 NORMAL (1000), 28 WARNING/CRITICAL (250), 2 escalated, 0 wrong
+ e-stop          : pin -> CRITICAL 5 cycles, pin -> relay open 19 cycles (mode before: 1)
+ irq latency     : mode 0  n=6  avg=2.0  max=3 cycles
+ irq latency     : mode 1  n=31  avg=1.0  max=1 cycles
+ SAPMU counters  : N 14776  W 7341  C 41  transitions 4
+ power counters  : sleep 7845  wake 26  gated 17527  of 22205 cycles
+METRIC estop_to_critical_cycles 5
+METRIC estop_to_relay_cycles 19
+METRIC irq_latency_mode0_avg_x10 20
+METRIC irq_latency_mode0_max 3
+METRIC irq_latency_mode1_avg_x10 10
+METRIC irq_latency_mode1_max 1
+METRIC sleep_cycles 7845
+METRIC wake_count 26
+METRIC gated_cycles 17527
+METRIC total_cycles 22205
+==========================================================
+ RESULT : PASS
+==========================================================
+$finish called at time : 222095 ns : File "testbench_codes/soc/sapmu_soc_tb.v" Line 261
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Oct 17 18:17:35 2026...

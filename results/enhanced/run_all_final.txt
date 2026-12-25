@@ -1,0 +1,75 @@
+﻿Vivado : E:\VIVADO\2025.2\Vivado\bin
+Build  : C:\rvb\final_reg
+Compiling CPU + peripherals + SoC + all testbenches ...
+
+===================== SUMMARY =====================
+  PASS   [cpu        ] adaptive_power_ctrl_tb
+  PASS   [cpu        ] alu_control_tb
+  PASS   [cpu        ] alu_operand_mux_tb
+  PASS   [cpu        ] alu_tb
+  PASS   [cpu        ] branch_unit_tb
+  PASS   [cpu        ] cpu_control_tb
+  PASS   [cpu        ] cpu_datapath_tb
+  PASS   [cpu        ] cpu_power_tb
+  PASS   [cpu        ] cpu_top_tb (test_rv32i)
+  PASS   [cpu        ] cpu_top_tb (test_security)
+  PASS   [cpu        ] cpu_top_tb (test_lowpower_cpu)
+  PASS   [cpu        ] cpu_top_tb (test_custom)
+  PASS   [cpu        ] cpu_top_tb (test_ecc)
+  PASS   [cpu        ] cpu_top_tb (test_pmp)
+  PASS   [cpu        ] cpu_top_tb (sensor_avg)
+  PASS   [cpu        ] cpu_top_tb (test_sapmu)
+  PASS   [cpu        ] cpu_top_tb (test_sec_strict)
+  PASS   [cpu        ] cpu_top_tb (test_pmp_dd)
+  PASS   [cpu        ] cpu_top_tb (test_wfi_isqrt)
+  PASS   [cpu        ] csr_unit_tb
+  PASS   [cpu        ] custom_unit_tb
+  PASS   [cpu        ] data_mem_tb
+  PASS   [cpu        ] ecc_fault_tb
+  PASS   [cpu        ] ecc_tb
+  PASS   [cpu        ] immediate_generator_tb
+  PASS   [cpu        ] instr_mem_tb
+  PASS   [cpu        ] isqrt_corner_tb
+  PASS   [cpu        ] load_store_unit_tb
+  PASS   [cpu        ] main_control_tb
+  PASS   [cpu        ] pc_select_mux_tb
+  PASS   [cpu        ] pc_tb
+  PASS   [cpu        ] pmp_unit_tb
+  PASS   [cpu        ] reg_file_tb
+  PASS   [cpu        ] security_strict_tb
+  PASS   [cpu        ] security_unit_tb
+  PASS   [cpu        ] wb_mux_tb
+  PASS   [peripherals] apb_bus_tb
+  PASS   [peripherals] gpio_apb_tb
+  PASS   [peripherals] gpio_safe_tb
+  PASS   [peripherals] intc_apb_tb
+  PASS   [peripherals] periph_subsystem_tb
+  PASS   [peripherals] spi_apb_tb
+  PASS   [peripherals] sync_fifo_tb
+  PASS   [peripherals] timer_adapt_tb
+  PASS   [peripherals] timer_apb_tb
+  PASS   [peripherals] uart_apb_tb
+  PASS   [soc        ] soc_top_tb (attack_demo)
+  PASS   [soc        ] soc_top_tb (soc_demo)
+  PASS   [soc        ] soc_top_tb (hello_uart)
+  PASS   [soc        ] soc_top_tb (blink_gpio)
+  PASS   [soc        ] soc_top_tb (timer_isr)
+  PASS   [soc        ] sapmu_soc_tb
+  PASS   [app        ] app_bms_sapmu_tb
+  PASS   [app        ] app_bms_tb
+  PASS   [app        ] app_motor_sapmu_tb
+  PASS   [app        ] app_motor_tb
+  PASS   [golden     ] lock-step vs golden model (test_rv32i)
+  PASS   [golden     ] lock-step vs golden model (test_security)
+  PASS   [golden     ] lock-step vs golden model (test_custom)
+  PASS   [golden     ] lock-step vs golden model (test_ecc)
+  PASS   [golden     ] lock-step vs golden model (test_pmp)
+  PASS   [golden     ] lock-step vs golden model (sensor_avg)
+  PASS   [golden     ] lock-step vs golden model (test_sec_strict)
+  PASS   [golden     ] lock-step vs golden model (test_pmp_dd)
+  PASS   [golden     ] lock-step vs golden model (test_wfi_isqrt)
+  PASS   [golden     ] random programs vs golden model (40, full CPU)
+  PASS   [golden     ] random programs vs golden model (40, baseline CPU)
+  PASS   [golden     ] random programs vs golden model (40, full CPU, SAPMU absent)
+===================================================
+68/68 passed  -  ALL PASSED

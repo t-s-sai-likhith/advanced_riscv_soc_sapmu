@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="100%" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1200" height="580" fill="#FFFFFF"/>
+<rect x="10" y="8" width="1180" height="410" rx="12" fill="#E3EEF9" fill-opacity="0.35" stroke="#2F6DA8" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="22" y="30" font-size="16" font-weight="700" fill="#17375E">soc_top</text>
+<rect x="30" y="100" width="270" height="200" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="165.0" y="164.4" font-size="19" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">cpu_top</text>
+<text x="165.0" y="188.1" font-size="17" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">RV32I core</text>
+<text x="165.0" y="211.9" font-size="17" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">IMEM 4 KB @ 0x0000_0000</text>
+<text x="165.0" y="235.6" font-size="17" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">DMEM 4 KB @ 0x2000_0000</text>
+<rect x="350" y="100" width="130" height="200" rx="9" fill="#ECEFF1" stroke="#607D8B" stroke-width="2"/>
+<text x="415.0" y="177.5" font-size="18" font-weight="700" fill="#2B3A42" text-anchor="middle" dominant-baseline="central">apb_bus</text>
+<text x="415.0" y="200.0" font-size="16" font-weight="400" fill="#2B3A42" text-anchor="middle" dominant-baseline="central">APB</text>
+<text x="415.0" y="222.5" font-size="16" font-weight="400" fill="#2B3A42" text-anchor="middle" dominant-baseline="central">bridge</text>
+<polyline points="300,200 350,200" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="540" y="50" width="240" height="56" rx="9" fill="#ECEFF1" stroke="#607D8B" stroke-width="2"/>
+<text x="660.0" y="78.0" font-size="17" font-weight="700" fill="#2B3A42" text-anchor="middle" dominant-baseline="central">UART  @ 0x4000_0000</text>
+<polyline points="480,200 510,200 510,78 540,78" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="540" y="122" width="240" height="56" rx="9" fill="#ECEFF1" stroke="#607D8B" stroke-width="2"/>
+<text x="660.0" y="150.0" font-size="17" font-weight="700" fill="#2B3A42" text-anchor="middle" dominant-baseline="central">SPI  @ 0x4000_1000</text>
+<polyline points="480,200 510,200 510,150 540,150" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="540" y="194" width="240" height="56" rx="9" fill="#ECEFF1" stroke="#607D8B" stroke-width="2"/>
+<text x="660.0" y="222.0" font-size="17" font-weight="700" fill="#2B3A42" text-anchor="middle" dominant-baseline="central">GPIO  @ 0x4000_2000</text>
+<polyline points="480,200 510,200 510,222 540,222" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="540" y="266" width="240" height="56" rx="9" fill="#ECEFF1" stroke="#607D8B" stroke-width="2"/>
+<text x="660.0" y="294.0" font-size="17" font-weight="700" fill="#2B3A42" text-anchor="middle" dominant-baseline="central">Timer  @ 0x4000_3000</text>
+<polyline points="480,200 510,200 510,294 540,294" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="540" y="338" width="240" height="56" rx="9" fill="#ECEFF1" stroke="#607D8B" stroke-width="2"/>
+<text x="660.0" y="366.0" font-size="17" font-weight="700" fill="#2B3A42" text-anchor="middle" dominant-baseline="central">INTC  @ 0x4000_4000</text>
+<polyline points="480,200 510,200 510,366 540,366" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="870" y="50" width="290" height="56" rx="9" fill="#FFFFFF" stroke="#90A4AE" stroke-width="2"/>
+<text x="1015.0" y="78.0" font-size="16" font-weight="400" fill="#263238" text-anchor="middle" dominant-baseline="central">gateway / host</text>
+<polyline points="780,78 870,78" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="870" y="122" width="290" height="56" rx="9" fill="#FFFFFF" stroke="#90A4AE" stroke-width="2"/>
+<text x="1015.0" y="150.0" font-size="16" font-weight="400" fill="#263238" text-anchor="middle" dominant-baseline="central">sensor model</text>
+<polyline points="780,150 870,150" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="870" y="194" width="290" height="56" rx="9" fill="#FFFFFF" stroke="#90A4AE" stroke-width="2"/>
+<text x="1015.0" y="222.0" font-size="16" font-weight="400" fill="#263238" text-anchor="middle" dominant-baseline="central">relay, LED, e-stop button</text>
+<polyline points="780,222 870,222" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<text x="825" y="40.0" font-size="13" fill="#607D8B" font-weight="400" text-anchor="middle" dominant-baseline="central">external</text>
+<text x="825" y="64.0" font-size="11" fill="#607D8B" font-weight="400" text-anchor="middle" dominant-baseline="central">tx/rx</text>
+<text x="825" y="136.0" font-size="11" fill="#607D8B" font-weight="400" text-anchor="middle" dominant-baseline="central">SPI</text>
+<text x="825" y="208.0" font-size="11" fill="#607D8B" font-weight="400" text-anchor="middle" dominant-baseline="central">pins</text>
+<polyline points="540,366 165,366 165,300" fill="none" stroke="#C0392B" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="350" y="390.0" font-size="13" fill="#C0392B" font-weight="400" text-anchor="middle" dominant-baseline="central">irq_external (all peripheral interrupts via INTC)</text>
+<polyline points="660,322 660,338" fill="none" stroke="#455A64" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="30" y="440" width="1140" height="120" rx="9" fill="#EEE3F7" stroke="#7D3C98" stroke-width="2"/>
+<text x="600.0" y="480.0" font-size="16" font-weight="700" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">SAPMU hooks in the SoC</text>
+<text x="600.0" y="500.0" font-size="14" font-weight="400" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">e-stop pin (GPIO SAFE register) -&gt; safety_event -&gt; CRITICAL</text>
+<text x="600.0" y="520.0" font-size="14" font-weight="400" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">timer CTRL.ADAPT takes its sampling period from the SAPMU</text>
+</svg>

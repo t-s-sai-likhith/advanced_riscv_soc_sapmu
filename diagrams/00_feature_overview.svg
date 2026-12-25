@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="100%" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1200" height="580" fill="#FFFFFF"/>
+<rect x="30" y="30" width="370" height="225" rx="9" fill="#FBE4E1" stroke="#C0392B" stroke-width="2"/>
+<text x="215.0" y="116.2" font-size="21" font-weight="700" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">1  Hardware shadow stack</text>
+<text x="215.0" y="142.5" font-size="19" font-weight="400" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">blocks return-address attacks</text>
+<text x="215.0" y="168.8" font-size="19" font-weight="400" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">mcause 24, no extra cycles</text>
+<rect x="415" y="30" width="370" height="225" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="600.0" y="116.2" font-size="21" font-weight="700" fill="#14502F" text-anchor="middle" dominant-baseline="central">2  10 low-power techniques</text>
+<text x="600.0" y="142.5" font-size="19" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">clock gating, WFI sleep,</text>
+<text x="600.0" y="168.8" font-size="19" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">clock divider, operand isolation</text>
+<rect x="800" y="30" width="370" height="225" rx="9" fill="#F9E3EF" stroke="#C2185B" stroke-width="2"/>
+<text x="985.0" y="116.2" font-size="21" font-weight="700" fill="#7A0E39" text-anchor="middle" dominant-baseline="central">3  Custom instructions</text>
+<text x="985.0" y="142.5" font-size="19" font-weight="400" fill="#7A0E39" text-anchor="middle" dominant-baseline="central">mac, crc16, isqrt, min / max</text>
+<text x="985.0" y="168.8" font-size="19" font-weight="400" fill="#7A0E39" text-anchor="middle" dominant-baseline="central">up to 22x fewer cycles</text>
+<rect x="30" y="280" width="370" height="225" rx="9" fill="#FDEFD7" stroke="#D68910" stroke-width="2"/>
+<text x="215.0" y="366.2" font-size="21" font-weight="700" fill="#7A4A05" text-anchor="middle" dominant-baseline="central">4  SEC-DED ECC</text>
+<text x="215.0" y="392.5" font-size="19" font-weight="400" fill="#7A4A05" text-anchor="middle" dominant-baseline="central">Hsiao (39,32), registers + memory</text>
+<text x="215.0" y="418.8" font-size="19" font-weight="400" fill="#7A4A05" text-anchor="middle" dominant-baseline="central">corrects 1 bit, detects 2 bits</text>
+<rect x="415" y="280" width="370" height="225" rx="9" fill="#DDF3F3" stroke="#138D8D" stroke-width="2"/>
+<text x="600.0" y="366.2" font-size="21" font-weight="700" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">5  Memory protection (PMP)</text>
+<text x="600.0" y="392.5" font-size="19" font-weight="400" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">4 lockable regions</text>
+<text x="600.0" y="418.8" font-size="19" font-weight="400" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">TOR / NA4 / NAPOT, access faults</text>
+<rect x="800" y="280" width="370" height="225" rx="9" fill="#EEE3F7" stroke="#7D3C98" stroke-width="2"/>
+<text x="985.0" y="366.2" font-size="21" font-weight="700" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">6  SAPMU  (our contribution)</text>
+<text x="985.0" y="392.5" font-size="19" font-weight="400" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">risk-aware clock, sleep and</text>
+<text x="985.0" y="418.8" font-size="19" font-weight="400" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">sampling policy: 3 modes</text>
+<rect x="30" y="535" width="1140" height="36" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="600.0" y="553.0" font-size="16" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">Base: RV32I + Zicsr, single-cycle, Harvard memory, machine-mode traps and interrupts, AMBA APB peripherals</text>
+</svg>

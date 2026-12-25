@@ -1,0 +1,13 @@
+config  top      source  SAPMU    LUT     FF   WNS(ns)  Fmax(MHz)  power(mW)  dyn(mW)  SAPMU LUT/FF
+----------------------------------------------------------------------------------------------------
+A0      cpu_top  orig    None     3429   1351   -8.139       55.1        178      109  -
+B0      cpu_top  enh     0        3429   1351   -8.139       55.1        178      109  -
+A       cpu_top  orig    None     7167   2207  -32.082       23.8        263      194  -
+B       cpu_top  enh     0        7231   2213  -32.565       23.5        259      190  -
+C       cpu_top  enh     1        7456   2482  -33.193       23.2        265      196  296/269
+SoC-A   soc_top  orig    None     7854   2784  -32.092       23.8        269      200  -
+SoC-B   soc_top  enh     0        7926   2807  -32.575       23.5        276      207  -
+SoC-C   soc_top  enh     1        8277   3076  -33.204       23.1        269      200  296/269
+
+Artix-7 xc7a35tcpg236-1, out-of-context synthesis, 10 ns clock, Fmax = 1 / (T - WNS).
+power = Vivado vectorless estimate (default activity), NOT a measurement.

@@ -1,0 +1,43 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Oct 17 18:17:39 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/cpu_top_tb_snap/xsim_script.tcl
+# xsim {cpu_top_tb_snap} -testplusarg IMEM=C:/rvb/tmp_eval/rv_sapmu_eval/enh/test_custom.mem -testplusarg TIMEOUT=200000 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/tmp_eval/rv_sapmu_eval/enh/test_custom.mem
+==================================================
+
+  benchmark            software   custom    speed-up
+  B1 CRC-16 32 bytes     1760      196     8.9 x
+  B2 RMS 32 samples      5520      245     22.5 x
+  B3 min/max of 32        271      262     1.0 x
+  B4 FIR 16 taps         1283      131     9.7 x
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 24363
+ instret  : 23627
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =000006f0  x2 =20001000  x3 =00000014
+  x4 =00000000  x5 =00000004  x6 =00000010  x7 =000000ff
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000039
+  x12=00000030  x13=000007e4  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=00000010  x19=00000007
+  x20=00004cd9  x21=000051dc  x22=fff34e96  x23=000051dd
+  x24=00005260  x25=000007e4  x26=00000503  x27=00000083
+  x28=0000000a  x29=00000009  x30=00000000  x31=00000001
+==================================================
+$finish called at time : 243665 ns : File "testbench_codes/cpu/cpu_top_tb.v" Line 417
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Oct 17 18:17:41 2026...

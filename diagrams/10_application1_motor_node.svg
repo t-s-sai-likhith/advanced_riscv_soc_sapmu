@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="100%" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1200" height="580" fill="#FFFFFF"/>
+<rect x="30" y="70" width="205" height="100" rx="9" fill="#DDF3F3" stroke="#138D8D" stroke-width="2"/>
+<text x="132.5" y="100.0" font-size="16" font-weight="700" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">1  Boot</text>
+<text x="132.5" y="120.0" font-size="14" font-weight="400" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">PMP locks the</text>
+<text x="132.5" y="140.0" font-size="14" font-weight="400" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">alarm limits (read-only)</text>
+<polyline points="235,120 265,120" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="265" y="70" width="205" height="100" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="367.5" y="100.0" font-size="16" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">2  Timer tick</text>
+<text x="367.5" y="120.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">period 9000 (NORMAL)</text>
+<text x="367.5" y="140.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">4500 (WARN / CRIT)</text>
+<polyline points="470,120 500,120" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="500" y="70" width="205" height="100" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="602.5" y="100.0" font-size="16" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">3  Read sensor (SPI)</text>
+<text x="602.5" y="120.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">temperature +</text>
+<text x="602.5" y="140.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">32 vibration samples</text>
+<polyline points="705,120 735,120" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="735" y="70" width="205" height="100" rx="9" fill="#F9E3EF" stroke="#C2185B" stroke-width="2"/>
+<text x="837.5" y="100.0" font-size="16" font-weight="700" fill="#7A0E39" text-anchor="middle" dominant-baseline="central">4  Compute</text>
+<text x="837.5" y="120.0" font-size="14" font-weight="400" fill="#7A0E39" text-anchor="middle" dominant-baseline="central">RMS: mac + isqrt</text>
+<text x="837.5" y="140.0" font-size="14" font-weight="400" fill="#7A0E39" text-anchor="middle" dominant-baseline="central">peak: max, crest factor</text>
+<polyline points="940,120 970,120" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="970" y="70" width="205" height="100" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="1072.5" y="100.0" font-size="16" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">5  Health FSM</text>
+<text x="1072.5" y="120.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">NORMAL / WARNING /</text>
+<text x="1072.5" y="140.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">CRITICAL with hysteresis</text>
+<rect x="970" y="240" width="205" height="100" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="1072.5" y="270.0" font-size="16" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">6  GPIO outputs</text>
+<text x="1072.5" y="290.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">relay opens in CRITICAL</text>
+<text x="1072.5" y="310.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">alarm LED</text>
+<polyline points="970,290 940,290" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="735" y="240" width="205" height="100" rx="9" fill="#EEE3F7" stroke="#7D3C98" stroke-width="2"/>
+<text x="837.5" y="280.0" font-size="16" font-weight="700" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">7  SAPMU risk</text>
+<text x="837.5" y="300.0" font-size="14" font-weight="400" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">RISK = health level</text>
+<polyline points="735,290 705,290" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="500" y="240" width="205" height="100" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="602.5" y="270.0" font-size="16" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">8  Telemetry</text>
+<text x="602.5" y="290.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">$VIB frame, CRC-16</text>
+<text x="602.5" y="310.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">$PMU frame</text>
+<polyline points="500,290 470,290" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="265" y="240" width="205" height="100" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="367.5" y="270.0" font-size="16" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">9  Gateway commands</text>
+<text x="367.5" y="290.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">set limit, status,</text>
+<text x="367.5" y="310.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">diagnostic</text>
+<polyline points="265,290 235,290" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="30" y="240" width="205" height="100" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="132.5" y="280.0" font-size="16" font-weight="700" fill="#14502F" text-anchor="middle" dominant-baseline="central">10  Sleep (WFI)</text>
+<text x="132.5" y="300.0" font-size="14" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">not in CRITICAL</text>
+<polyline points="1072,170 1072,240" fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#ah)"/>
+<polyline points="132,240 132,205 367,205 367,170" fill="none" stroke="#2E8B57" stroke-width="3" marker-end="url(#ah)"/>
+<text x="250" y="220.0" font-size="13" fill="#14502F" font-weight="400" text-anchor="middle" dominant-baseline="central">next sampling period</text>
+<text x="30" y="385.0" font-size="17" fill="#17375E" font-weight="700" text-anchor="start" dominant-baseline="central">Events handled by the node</text>
+<rect x="30" y="410" width="365" height="130" rx="9" fill="#FBE4E1" stroke="#C0392B" stroke-width="2"/>
+<text x="212.5" y="446.9" font-size="15" font-weight="700" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">E-stop button (GPIO[15], falling edge)</text>
+<text x="212.5" y="465.6" font-size="13" font-weight="400" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">SAPMU -&gt; CRITICAL after 5 cycles</text>
+<text x="212.5" y="484.4" font-size="13" font-weight="400" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">GPIO interrupt opens the relay</text>
+<text x="212.5" y="503.1" font-size="13" font-weight="400" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">node sends $ESTOP</text>
+<rect x="417" y="410" width="365" height="130" rx="9" fill="#DDF3F3" stroke="#138D8D" stroke-width="2"/>
+<text x="599.5" y="456.2" font-size="15" font-weight="700" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">Bad "set limit" command</text>
+<text x="599.5" y="475.0" font-size="13" font-weight="400" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">PMP blocks the write to the locked limits</text>
+<text x="599.5" y="493.8" font-size="13" font-weight="400" fill="#0B4F4F" text-anchor="middle" dominant-baseline="central">node answers $NAK locked</text>
+<rect x="805" y="410" width="365" height="130" rx="9" fill="#FBE4E1" stroke="#C0392B" stroke-width="2"/>
+<text x="987.5" y="446.9" font-size="15" font-weight="700" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">Oversized diagnostic command</text>
+<text x="987.5" y="465.6" font-size="13" font-weight="400" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">(buffer overflow, return address overwritten)</text>
+<text x="987.5" y="484.4" font-size="13" font-weight="400" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">shadow stack blocks it, node sends $SEC</text>
+<text x="987.5" y="503.1" font-size="13" font-weight="400" fill="#7B1E14" text-anchor="middle" dominant-baseline="central">and keeps running</text>
+</svg>

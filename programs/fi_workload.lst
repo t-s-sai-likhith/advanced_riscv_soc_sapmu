@@ -1,0 +1,65 @@
+00000000:  000002b7        la   t0, trap_handler
+00000004:  0d428293    
+00000008:  30529073        csrw mtvec, t0
+0000000c:  4000f4b7        li   s1, DEV
+00000010:  00048493    
+00000014:  20000437        li   s0, DMEM
+00000018:  00040413    
+0000001c:  2545f337        li   t1, 0x2545F491                 # x
+00000020:  49130313    
+00000024:  00000393        li   t2, 0                          # i
+00000028:  01031e13        slli t3, t1, 16                     # x * 69069 = x*65536 + x*3533
+0000002c:  00001eb7        li   t4, 3533
+00000030:  dcde8e93    
+00000034:  00030f13        mv   t5, t1
+00000038:  00000f93        li   t6, 0
+0000003c:  001ef513        andi a0, t4, 1
+00000040:  00050463        beqz a0, mul_skip
+00000044:  01ef8fb3        add  t6, t6, t5
+00000048:  001f1f13        slli t5, t5, 1
+0000004c:  001ede93        srli t4, t4, 1
+00000050:  fe0e96e3        bnez t4, mul
+00000054:  01fe0333        add  t1, t3, t6
+00000058:  00130313        addi t1, t1, 1
+0000005c:  00239593        slli a1, t2, 2
+00000060:  008585b3        add  a1, a1, s0
+00000064:  0065a023        sw   t1, 0(a1)
+00000068:  00138393        addi t2, t2, 1
+0000006c:  04000613        li   a2, WORDS
+00000070:  fac39ce3        bne  t2, a2, fill
+00000074:  1357a937        li   s2, 0x13579BDF                 # signature
+00000078:  bdf90913    
+0000007c:  00000993        li   s3, 0                          # pass
+00000080:  00000393        li   t2, 0
+00000084:  00239593        slli a1, t2, 2
+00000088:  008585b3        add  a1, a1, s0
+0000008c:  0005a683        lw   a3, 0(a1)
+00000090:  00591713        slli a4, s2, 5                      # signature = rotl(signature, 5) ^ word + i
+00000094:  01b95793        srli a5, s2, 27
+00000098:  00f76933        or   s2, a4, a5
+0000009c:  00d94933        xor  s2, s2, a3
+000000a0:  00790933        add  s2, s2, t2
+000000a4:  0126c6b3        xor  a3, a3, s2                     # word changes every pass
+000000a8:  00d5a023        sw   a3, 0(a1)
+000000ac:  00138393        addi t2, t2, 1
+000000b0:  04000613        li   a2, WORDS
+000000b4:  fcc398e3        bne  t2, a2, word_loop
+000000b8:  00198993        addi s3, s3, 1
+000000bc:  00400613        li   a2, PASSES
+000000c0:  fcc990e3        bne  s3, a2, pass_loop
+000000c4:  0324a023        sw   s2, SIG(s1)
+000000c8:  00100293        li   t0, 1
+000000cc:  0054a023        sw   t0, TOHOST(s1)
+000000d0:  0000006f        j    done
+000000d4:  34202573        csrr a0, mcause
+000000d8:  01900593        li   a1, 25
+000000dc:  00b50863        beq  a0, a1, report
+000000e0:  01a00593        li   a1, 26
+000000e4:  00b50463        beq  a0, a1, report
+000000e8:  0ee00513        li   a0, 0xEE                       # other exception: crashed
+000000ec:  4000f4b7        li   s1, DEV                        # (s1 itself may be the corrupted register)
+000000f0:  00048493    
+000000f4:  02a4a223        sw   a0, DETECT(s1)
+000000f8:  00300293        li   t0, 3
+000000fc:  0054a023        sw   t0, TOHOST(s1)
+00000100:  0000006f        j    halt

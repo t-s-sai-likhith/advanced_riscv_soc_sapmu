@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="100%" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1200" height="580" fill="#FFFFFF"/>
+<rect x="30" y="80" width="190" height="56" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="125.0" y="108.0" font-size="16" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">WFI instruction</text>
+<rect x="30" y="160" width="190" height="56" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="125.0" y="178.6" font-size="15" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">irq pending</text>
+<text x="125.0" y="197.4" font-size="13" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">mip &amp; mie != 0</text>
+<rect x="30" y="240" width="190" height="56" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="125.0" y="258.6" font-size="15" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">mlpctl CSR 0x7C1</text>
+<text x="125.0" y="277.4" font-size="13" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">(software)</text>
+<rect x="255" y="50" width="400" height="300" rx="12" fill="#E1F3E8" fill-opacity="0.35" stroke="#2E8B57" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="267" y="71" font-size="15" font-weight="700" fill="#14502F">cpu_power_ctrl  (always on, free-running clk)</text>
+<rect x="275" y="100" width="170" height="76" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="360.0" y="119.2" font-size="15" font-weight="700" fill="#14502F" text-anchor="middle" dominant-baseline="central">sleep FSM</text>
+<text x="360.0" y="138.0" font-size="13" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">WFI stops the clock</text>
+<text x="360.0" y="156.8" font-size="13" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">until an irq</text>
+<rect x="465" y="100" width="170" height="76" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="550.0" y="128.6" font-size="15" font-weight="700" fill="#14502F" text-anchor="middle" dominant-baseline="central">clock divider</text>
+<text x="550.0" y="147.4" font-size="13" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">core clk = clk / 2^DIV</text>
+<rect x="275" y="230" width="360" height="90" rx="9" fill="#EEE3F7" stroke="#7D3C98" stroke-width="2"/>
+<text x="455.0" y="265.0" font-size="16" font-weight="700" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">adaptive_power_ctrl (SAPMU)</text>
+<text x="455.0" y="285.0" font-size="14" font-weight="400" fill="#4A1F5E" text-anchor="middle" dominant-baseline="central">mode -&gt; div_eff, sleep_allow, wake_req</text>
+<polyline points="220,108 275,125" fill="none" stroke="#455A64" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="220,188 275,150" fill="none" stroke="#455A64" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="220,268 465,150" fill="none" stroke="#455A64" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="360,230 360,176" fill="none" stroke="#7D3C98" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="550,230 550,176" fill="none" stroke="#7D3C98" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="655,138 710,138" fill="none" stroke="#2E8B57" stroke-width="3" marker-end="url(#ah)"/>
+<text x="682" y="118.0" font-size="12" fill="#2E8B57" font-weight="400" text-anchor="middle" dominant-baseline="central">core_en</text>
+<rect x="710" y="100" width="150" height="76" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="785.0" y="127.4" font-size="17" font-weight="700" fill="#14502F" text-anchor="middle" dominant-baseline="central">clock_gate</text>
+<text x="785.0" y="148.6" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(core_cg)</text>
+<polyline points="860,138 915,138" fill="none" stroke="#2E8B57" stroke-width="3" marker-end="url(#ah)"/>
+<text x="888" y="118.0" font-size="12" fill="#2E8B57" font-weight="400" text-anchor="middle" dominant-baseline="central">core_clk</text>
+<rect x="915" y="100" width="255" height="76" rx="9" fill="#E3EEF9" stroke="#2F6DA8" stroke-width="2"/>
+<text x="1042.5" y="128.0" font-size="16" font-weight="700" fill="#17375E" text-anchor="middle" dominant-baseline="central">cpu_core + DMEM</text>
+<text x="1042.5" y="148.0" font-size="14" font-weight="400" fill="#17375E" text-anchor="middle" dominant-baseline="central">(clock stopped when asleep)</text>
+<text x="710" y="220.0" font-size="13" fill="#455A64" font-weight="400" text-anchor="start" dominant-baseline="central">bus bridge, IMEM output register and the peripherals</text>
+<text x="710" y="236.2" font-size="13" fill="#455A64" font-weight="400" text-anchor="start" dominant-baseline="central">keep the full-speed free-running clock</text>
+<text x="30" y="392.0" font-size="17" fill="#14502F" font-weight="700" text-anchor="start" dominant-baseline="central">The 10 low-power techniques (all inside the CPU)</text>
+<rect x="30" y="420" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="141.0" y="451.0" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(1) WFI sleep</text>
+<rect x="262" y="420" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="373.0" y="451.0" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(2) core clock gating</text>
+<rect x="494" y="420" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="605.0" y="441.6" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(3) fine-grained</text>
+<text x="605.0" y="460.4" font-size="13" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">clock gating</text>
+<rect x="726" y="420" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="837.0" y="441.6" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(4) register-file</text>
+<text x="837.0" y="460.4" font-size="13" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">write gating</text>
+<rect x="958" y="420" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="1069.0" y="441.6" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(5) register-file</text>
+<text x="1069.0" y="460.4" font-size="13" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">read gating</text>
+<rect x="30" y="494" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="141.0" y="525.0" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(6) operand isolation</text>
+<rect x="262" y="494" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="373.0" y="515.6" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(7) memory access</text>
+<text x="373.0" y="534.4" font-size="13" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">gating</text>
+<rect x="494" y="494" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="605.0" y="525.0" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(8) quiet bus</text>
+<rect x="726" y="494" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="837.0" y="525.0" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(9) counter inhibit</text>
+<rect x="958" y="494" width="222" height="62" rx="9" fill="#E1F3E8" stroke="#2E8B57" stroke-width="2"/>
+<text x="1069.0" y="515.6" font-size="15" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">(10) core clock</text>
+<text x="1069.0" y="534.4" font-size="13" font-weight="400" fill="#14502F" text-anchor="middle" dominant-baseline="central">divider</text>
+</svg>

@@ -1,0 +1,308 @@
+{
+  "runs": {
+    "A/motor": {
+      "cycles": 278002,
+      "core_edges": 212287,
+      "sleep_cycles": 65715,
+      "gated_cycles": 65715,
+      "wake_count": 16,
+      "instructions": 185279,
+      "interrupts": 41,
+      "irq_latency_avg_x10": 6,
+      "irq_latency_max": 7,
+      "estop_to_relay_cycles": 11285,
+      "crc_errors": 0,
+      "frames": 24,
+      "pass": true
+    },
+    "A/bms": {
+      "cycles": 210118,
+      "core_edges": 159208,
+      "sleep_cycles": 50910,
+      "gated_cycles": 50910,
+      "wake_count": 14,
+      "instructions": 147454,
+      "interrupts": 44,
+      "irq_latency_avg_x10": 267,
+      "irq_latency_max": 1160,
+      "round_to_contactor_cycles": 1979,
+      "crc_errors": 0,
+      "frames": 21,
+      "pass": true
+    },
+    "B/motor": {
+      "cycles": 278002,
+      "core_edges": 212287,
+      "sleep_cycles": 65715,
+      "gated_cycles": 65715,
+      "wake_count": 16,
+      "instructions": 185279,
+      "interrupts": 41,
+      "irq_latency_avg_x10": 6,
+      "irq_latency_max": 7,
+      "estop_to_relay_cycles": 11285,
+      "crc_errors": 0,
+      "frames": 24,
+      "pass": true
+    },
+    "B/bms": {
+      "cycles": 210118,
+      "core_edges": 159208,
+      "sleep_cycles": 50910,
+      "gated_cycles": 50910,
+      "wake_count": 14,
+      "instructions": 147454,
+      "interrupts": 44,
+      "irq_latency_avg_x10": 267,
+      "irq_latency_max": 1160,
+      "round_to_contactor_cycles": 1979,
+      "crc_errors": 0,
+      "frames": 21,
+      "bms_round_to_contactor_ns": 19790,
+      "pass": true
+    },
+    "B'/motor": {
+      "cycles": 278002,
+      "core_edges": 212287,
+      "sleep_cycles": 65715,
+      "gated_cycles": 65715,
+      "wake_count": 16,
+      "instructions": 185279,
+      "interrupts": 41,
+      "irq_latency_avg_x10": 6,
+      "irq_latency_max": 7,
+      "estop_to_relay_cycles": 11285,
+      "crc_errors": 0,
+      "frames": 24,
+      "pass": true
+    },
+    "B'/bms": {
+      "cycles": 210118,
+      "core_edges": 159208,
+      "sleep_cycles": 50910,
+      "gated_cycles": 50910,
+      "wake_count": 14,
+      "instructions": 147454,
+      "interrupts": 44,
+      "irq_latency_avg_x10": 267,
+      "irq_latency_max": 1160,
+      "round_to_contactor_cycles": 1979,
+      "crc_errors": 0,
+      "frames": 21,
+      "bms_round_to_contactor_ns": 19790,
+      "pass": true
+    },
+    "C-E/motor": {
+      "cycles": 394920,
+      "core_edges": 252457,
+      "sleep_cycles": 75848,
+      "gated_cycles": 142463,
+      "wake_count": 26,
+      "instructions": 231765,
+      "interrupts": 41,
+      "irq_latency_avg_x10": 7,
+      "irq_latency_max": 1,
+      "estop_to_relay_cycles": 28,
+      "crc_errors": 0,
+      "frames": 40,
+      "mode_cycles_n": 187218,
+      "mode_cycles_w": 95970,
+      "mode_cycles_c": 111670,
+      "transitions": 9,
+      "motor_sleep_kcycles": 74,
+      "motor_end_ns": 4000001,
+      "motor_kcyc_normal": 182,
+      "motor_kcyc_warning": 89,
+      "motor_kcyc_critical": 109,
+      "motor_transitions": 9,
+      "pass": true
+    },
+    "C-E/bms": {
+      "cycles": 310874,
+      "core_edges": 182335,
+      "sleep_cycles": 33508,
+      "gated_cycles": 128539,
+      "wake_count": 16,
+      "instructions": 174427,
+      "interrupts": 50,
+      "irq_latency_avg_x10": 1013,
+      "irq_latency_max": 5021,
+      "round_to_contactor_cycles": 1987,
+      "crc_errors": 0,
+      "frames": 38,
+      "mode_cycles_n": 222584,
+      "mode_cycles_w": 14701,
+      "mode_cycles_c": 73549,
+      "transitions": 12,
+      "bms_round_to_contactor_ns": 19870,
+      "bms_sleep_kcycles": 52,
+      "bms_end_ns": 3150001,
+      "bms_kcyc_normal": 217,
+      "bms_kcyc_warning": 14,
+      "bms_kcyc_critical": 68,
+      "bms_transitions": 12,
+      "pass": true
+    },
+    "SoC/sapmu_soc": {
+      "estop_to_critical_cycles": 5,
+      "estop_to_relay_cycles": 19,
+      "irq_latency_mode0_avg_x10": 20,
+      "irq_latency_mode0_max": 3,
+      "irq_latency_mode1_avg_x10": 10,
+      "irq_latency_mode1_max": 1,
+      "sleep_cycles": 7845,
+      "wake_count": 26,
+      "gated_cycles": 17527,
+      "total_cycles": 22205,
+      "pass": true
+    },
+    "CPU/test_custom": {
+      "benchmark": {
+        "B1": {
+          "name": "CRC-16 32 bytes",
+          "software": 1760,
+          "custom": 196,
+          "speedup": 8.9
+        },
+        "B2": {
+          "name": "RMS 32 samples",
+          "software": 5520,
+          "custom": 245,
+          "speedup": 22.5
+        },
+        "B3": {
+          "name": "min/max of 32",
+          "software": 271,
+          "custom": 262,
+          "speedup": 1.0
+        },
+        "B4": {
+          "name": "FIR 16 taps",
+          "software": 1283,
+          "custom": 131,
+          "speedup": 9.7
+        }
+      },
+      "pass": true
+    },
+    "CPU/test_sec_strict": {
+      "pass": true
+    },
+    "CPU/test_pmp_dd": {
+      "pass": true
+    },
+    "CPU/test_sapmu": {
+      "pass": true
+    }
+  },
+  "checks": {
+    "motor: A == B == B' (cycle-exact)": "identical",
+    "bms: A == B == B' (cycle-exact)": "identical"
+  },
+  "ppa": {
+    "A0": {
+      "luts": 3429,
+      "ffs": 1351,
+      "wns": -8.139,
+      "fmax": 55.1298307514196,
+      "power": 0.178,
+      "dyn": 0.109,
+      "sapmu_luts": null,
+      "sapmu_ffs": null,
+      "source": "orig",
+      "top": "cpu_top",
+      "sapmu": null
+    },
+    "B0": {
+      "luts": 3429,
+      "ffs": 1351,
+      "wns": -8.139,
+      "fmax": 55.1298307514196,
+      "power": 0.178,
+      "dyn": 0.109,
+      "sapmu_luts": null,
+      "sapmu_ffs": null,
+      "source": "enh",
+      "top": "cpu_top",
+      "sapmu": 0
+    },
+    "A": {
+      "luts": 7167,
+      "ffs": 2207,
+      "wns": -32.082,
+      "fmax": 23.763129128843687,
+      "power": 0.263,
+      "dyn": 0.194,
+      "sapmu_luts": null,
+      "sapmu_ffs": null,
+      "source": "orig",
+      "top": "cpu_top",
+      "sapmu": null
+    },
+    "B": {
+      "luts": 7231,
+      "ffs": 2213,
+      "wns": -32.565,
+      "fmax": 23.49348055914484,
+      "power": 0.259,
+      "dyn": 0.19,
+      "sapmu_luts": null,
+      "sapmu_ffs": null,
+      "source": "enh",
+      "top": "cpu_top",
+      "sapmu": 0
+    },
+    "C": {
+      "luts": 7456,
+      "ffs": 2482,
+      "wns": -33.193,
+      "fmax": 23.151899613363277,
+      "power": 0.265,
+      "dyn": 0.196,
+      "sapmu_luts": 296,
+      "sapmu_ffs": 269,
+      "source": "enh",
+      "top": "cpu_top",
+      "sapmu": 1
+    },
+    "SoC-A": {
+      "luts": 7854,
+      "ffs": 2784,
+      "wns": -32.092,
+      "fmax": 23.75748360733631,
+      "power": 0.269,
+      "dyn": 0.2,
+      "sapmu_luts": null,
+      "sapmu_ffs": null,
+      "source": "orig",
+      "top": "soc_top",
+      "sapmu": null
+    },
+    "SoC-B": {
+      "luts": 7926,
+      "ffs": 2807,
+      "wns": -32.575,
+      "fmax": 23.48796241926013,
+      "power": 0.276,
+      "dyn": 0.207,
+      "sapmu_luts": null,
+      "sapmu_ffs": null,
+      "source": "enh",
+      "top": "soc_top",
+      "sapmu": 0
+    },
+    "SoC-C": {
+      "luts": 8277,
+      "ffs": 3076,
+      "wns": -33.204,
+      "fmax": 23.14600499953708,
+      "power": 0.269,
+      "dyn": 0.2,
+      "sapmu_luts": 296,
+      "sapmu_ffs": 269,
+      "source": "enh",
+      "top": "soc_top",
+      "sapmu": 1
+    }
+  }
+}

@@ -1,0 +1,142 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Oct 17 18:17:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/eval_bms_sapmu_tb_snap/xsim_script.tcl
+# xsim {eval_bms_sapmu_tb_snap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[     25.2 us] NODE> $BOOT,bms*EE80   <CRC OK>
+[   150.0 us] ... bms=0 sec=-1 nak=0 ecc=0
+[    169.7 us] NODE> $BMS,0,S,5000,3700,3700,0,0,250,0,0*1834   <CRC OK>
+[    195.4 us] NODE> $PMU,0,0,0*BC65   <CRC OK>
+[   300.0 us] ... bms=1 sec=-1 nak=0 ecc=0
+[    383.3 us] NODE> $BMS,1,S,5000,3700,3700,0,0,258,0,0*89D4   <CRC OK>
+[    383.3 us] GATEWAY> S
+[    409.1 us] NODE> $PMU,1,0,0*7C58   <CRC OK>
+[    449.4 us] NODE> $STAT,S,5000,0*8ED6   <CRC OK>
+[   450.0 us] ... bms=2 sec=-1 nak=0 ecc=0
+[   600.0 us] ... bms=2 sec=-1 nak=0 ecc=0
+[    650.3 us] NODE> $BMS,2,A,5003,3700,3700,0,500,266,0,0*774B   <CRC OK>
+[    650.3 us] GATEWAY> W5000
+[    677.8 us] NODE> $PMU,2,0,0*7C1C   <CRC OK>
+[    705.2 us] NODE> $NAK,locked*721F   <CRC OK>
+[   750.0 us] ... bms=3 sec=-1 nak=1 ecc=0
+[   900.0 us] ... bms=3 sec=-1 nak=1 ecc=0
+[    926.4 us] NODE> $BMS,3,A,4963,3590,3650,60,-5000,274,127,0*7BB5   <CRC OK>
+[    926.4 us] GATEWAY> E
+[    952.1 us] NODE> $PMU,3,0,0*BC21   <CRC OK>
+[    971.5 us] NODE> $ECC,1*8BD0   <CRC OK>
+[  1050.0 us] ... bms=4 sec=-1 nak=1 ecc=1
+[   1192.3 us] NODE> $BMS,4,A,4923,3540,3600,60,-5000,282,127,0*2301   <CRC OK>
+[  1200.0 us] ... bms=5 sec=-1 nak=1 ecc=1
+[   1218.0 us] NODE> $PMU,4,0,0*7C94   <CRC OK>
+[  1350.0 us] ... bms=5 sec=-1 nak=1 ecc=1
+[   1441.4 us] NODE> $BMS,5,A,4883,3490,3550,60,-5000,290,127,0*6B51   <CRC OK>
+[   1441.4 us] GATEWAY> DAAAAAAAAAAAAAAAAAAAA
+[   1473.1 us] NODE> $PMU,5,0,0*BCA9   <CRC OK>
+[  1500.0 us] ... bms=6 sec=-1 nak=1 ecc=1
+[   1500.5 us] NODE> $SEC,1*C099   <CRC OK>
+[   1555.3 us] NODE> SECURITY: attack blocked, running
+[   1574.6 us] NODE> $SEC,2*C1D9   <CRC OK>
+[   1629.3 us] NODE> SECURITY: attack blocked, running
+[  1650.0 us] ... bms=6 sec=2 nak=1 ecc=1
+[  1800.0 us] ... bms=6 sec=2 nak=1 ecc=1
+[   1809.3 us] NODE> $BMS,6,A,4843,3440,3500,60,-5000,298,127,0*B7BD   <CRC OK>
+[   1809.3 us] GATEWAY> U
+[   1835.1 us] NODE> $PMU,6,0,0*BCED   <CRC OK>
+[   1859.2 us] NODE> $UNC,26,2*9AC7   <CRC OK>
+[  1950.0 us] ... bms=7 sec=2 nak=1 ecc=1
+[   2067.8 us] NODE> $BMS,7,A,4874,3850,3940,90,4000,306,8,0*D53C   <CRC OK>
+[   2067.8 us] GATEWAY> R
+[   2093.6 us] NODE> $PMU,7,0,0*7CD0   <CRC OK>
+[  2100.0 us] ... bms=8 sec=2 nak=1 ecc=1
+[   2112.9 us] NODE> $OVF,1*875C   <CRC OK>
+[  2250.0 us] ... bms=8 sec=2 nak=1 ecc=1
+[   2327.1 us] NODE> $BMS,8,A,4905,4000,4180,180,4000,314,8,0*0D97   <CRC OK>
+[   2352.9 us] NODE> $PMU,8,0,0*7D84   <CRC OK>
+[  2400.0 us] ... bms=9 sec=2 nak=1 ecc=1
+[   2498.4 us] NODE> $BMS,9,A,4936,4150,4420,270,4000,322,8,1*3C97   <CRC OK>
+[   2524.1 us] NODE> $PMU,9,1,0*7DE8   <CRC OK>
+[  2550.0 us] ... bms=10 sec=2 nak=1 ecc=1
+[   2634.7 us] NODE> $BMS,10,F,4967,4300,4660,360,4000,330,8,17*4DC5   <CRC OK>
+[   2662.1 us] NODE> $PMU,10,2,0*7AC3   <CRC OK>
+[  2700.0 us] ... bms=11 sec=2 nak=1 ecc=1
+[   2761.0 us] NODE> $BMS,11,F,4967,4180,4250,70,0,338,8,17*14B9   <CRC OK>
+[   2788.4 us] NODE> $PMU,11,2,0*BAFE   <CRC OK>
+[  2850.0 us] ... bms=12 sec=2 nak=1 ecc=1
+[   2887.3 us] NODE> $BMS,12,F,4967,4180,4230,50,0,346,8,17*AE4A   <CRC OK>
+[   2914.7 us] NODE> $PMU,12,2,0*BABA   <CRC OK>
+[  3000.0 us] ... bms=13 sec=2 nak=1 ecc=1
+[   3010.6 us] NODE> $BMS,13,F,4967,4100,4100,0,0,354,0,16*0C9C   <CRC OK>
+[   3038.0 us] NODE> $PMU,13,2,0*7A87   <CRC OK>
+[   3063.7 us] NODE> $SUM,14,52*1099   <CRC OK>
+[   3100.8 us] NODE> $PMS,12,217,14,68*F1D0   <CRC OK>
+[   3108.8 us] NODE> DONE
+EVAL bms_sapmu cycles 310874
+EVAL bms_sapmu core_edges 182335
+EVAL bms_sapmu sleep_cycles 33508
+EVAL bms_sapmu gated_cycles 128539
+EVAL bms_sapmu wake_count 16
+EVAL bms_sapmu instructions 174427
+EVAL bms_sapmu interrupts 50
+EVAL bms_sapmu irq_latency_avg_x10 1013
+EVAL bms_sapmu irq_latency_max 5021
+EVAL bms_sapmu round_to_contactor_cycles 1987
+EVAL bms_sapmu crc_errors 0
+EVAL bms_sapmu frames 38
+EVAL bms_sapmu mode_cycles_n 222584
+EVAL bms_sapmu mode_cycles_w 14701
+EVAL bms_sapmu mode_cycles_c 73549
+EVAL bms_sapmu transitions 12
+[  3150.0 us] ... bms=14 sec=2 nak=1 ecc=1
+
+==========================================================================
+ APPLICATION 2: EV battery management system (8 cells)
+==========================================================================
+   st  S   soc  vmin  vmax  imbl   curr  tmp   bal   flg
+    0 S  5000  3700  3700      0      0 250  0x000 0x000
+  1   S  5000  3700  3700      0      0 258  0x000 0x000
+  2   A  5003  3700  3700      0 500    266  0x000 0x000
+  3   A  4963  3590  3650  60    -5000  274  0x7f  0x000
+  4   A  4923  3540  3600  60    -5000  282  0x7f  0x000
+  5   A  4883  3490  3550  60    -5000  290  0x7f  0x000
+  6   A  4843  3440  3500  60    -5000  298  0x7f  0x000
+  7   A  4874  3850  3940  90    4000   306  0x8   0x000
+  8   A  4905  4000  4180  180   4000   314  0x8   0x000
+  9   A  4936  4150  4420  270   4000   322  0x8   0x1  
+  10  F  4967  4300  4660  360   4000   330  0x8   0x11 
+  11  F  4967  4180  4250  70         0 338  0x8   0x11 
+  12  F  4967  4180  4230  50         0 346  0x8   0x11 
+  13  F  4967  4100  4100      0      0 354  0x000 0x10 
+--------------------------------------------------------------------------
+  contactor opened   : YES
+  fault -> contactor : opened in round 10 before the fault telemetry was sent (safe)
+  round 10 start -> contactor open : 19870 ns, contactor open -> fault frame : 94850 ns
+METRIC bms_round_to_contactor_ns 19870
+  boot / status / sum: ok / ok / ok
+  limit change       : rejected ($NAK) (locked over-voltage limit protected)
+  ECC self-test      : ok ($ECC) (corrections = 1)
+  attack blocked     : YES ($SEC) (sec faults = 2)
+  CRC on all frames  : 38 checked, 0 bad
+  ---- SAPMU ----
+  sampling intervals : 14 measured, 1 escalated, 0 wrong
+  uncorrectable ECC  : $UNC (mcause 26, SAPMU mode 2)
+  strict overflow    : $OVF (traps 1)
+  $PMS               : transitions 12 (>= 2 expected), kcycles N/W/C = 217/14/68
+METRIC bms_sleep_kcycles 52
+METRIC bms_end_ns 3150001
+METRIC bms_kcyc_normal 217
+METRIC bms_kcyc_warning 14
+METRIC bms_kcyc_critical 68
+METRIC bms_transitions 12
+==========================================================================
+ RESULT : PASS
+$finish called at time : 3150001 ns : File "testbench_codes/app/app_bms_tb.v" Line 323
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Oct 17 18:17:29 2026...

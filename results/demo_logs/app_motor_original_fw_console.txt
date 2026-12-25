@@ -1,0 +1,115 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Oct 17 18:16:49 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/eval_motor_tb_snap/xsim_script.tcl
+# xsim {eval_motor_tb_snap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[     22.0 us] NODE> $BOOT,1*E7D0   <CRC OK>
+[   100.0 us] ... vib=0 lines=1 sec=-1 estop=0
+[    133.0 us] NODE> $VIB,0,N,212,300,141,650,0,0*44CB   <CRC OK>
+[    155.5 us] NODE> $ESTOP,0*7A38   <CRC OK>
+[   200.0 us] ... vib=1 lines=3 sec=-1 estop=1
+[   300.0 us] ... vib=1 lines=3 sec=-1 estop=1
+[    357.0 us] NODE> $VIB,1,N,212,300,141,652,2,0*D8DE   <CRC OK>
+[   400.0 us] ... vib=2 lines=4 sec=-1 estop=1
+[   500.0 us] ... vib=2 lines=4 sec=-1 estop=1
+[    562.6 us] NODE> $VIB,2,N,380,1800,473,655,3,1*9749   <CRC OK>
+[    562.6 us] GATEWAY> S
+[   600.0 us] ... vib=3 lines=5 sec=-1 estop=1
+[    690.5 us] NODE> $VIB,3,N,212,300,141,657,2,0*A18B   <CRC OK>
+[   700.0 us] ... vib=4 lines=6 sec=-1 estop=1
+[    714.7 us] NODE> $STAT,0,0*713A   <CRC OK>
+[   800.0 us] ... vib=4 lines=7 sec=-1 estop=1
+[   900.0 us] ... vib=4 lines=7 sec=-1 estop=1
+[    916.2 us] NODE> $VIB,4,N,459,650,141,660,3,0*0977   <CRC OK>
+[  1000.0 us] ... vib=5 lines=8 sec=-1 estop=1
+[   1042.2 us] NODE> $VIB,5,N,459,650,141,662,2,0*9592   <CRC OK>
+[   1064.7 us] NODE> $ESTOP,5*79F8   <CRC OK>
+[  1100.0 us] ... vib=6 lines=10 sec=-1 estop=1
+[  1200.0 us] ... vib=6 lines=10 sec=-1 estop=1
+[   1266.3 us] NODE> $VIB,6,W,459,650,141,665,3,0*78A9   <CRC OK>
+[  1300.0 us] ... vib=7 lines=11 sec=-1 estop=1
+[  1400.0 us] ... vib=7 lines=11 sec=-1 estop=1
+[   1427.0 us] NODE> $VIB,7,W,777,1100,141,668,3,0*C3E4   <CRC OK>
+[   1427.0 us] GATEWAY> DAAAAAAAAAAAAAAAAAAAA
+[  1500.0 us] ... vib=8 lines=12 sec=-1 estop=1
+[   1566.7 us] NODE> $VIB,8,W,777,1100,141,728,60,2*7C0F   <CRC OK>
+[   1586.0 us] NODE> $SEC,1*C099   <CRC OK>
+[  1600.0 us] ... vib=9 lines=14 sec=1 estop=1
+[   1640.8 us] NODE> SECURITY: attack blocked, running
+[   1663.3 us] NODE> $DIAG,ok*3094   <CRC OK>
+[   1682.6 us] NODE> $SEC,2*C1D9   <CRC OK>
+[  1700.0 us] ... vib=9 lines=17 sec=2 estop=1
+[   1737.4 us] NODE> SECURITY: attack blocked, running
+[  1800.0 us] ... vib=9 lines=18 sec=2 estop=1
+[   1897.1 us] NODE> $VIB,9,C,777,1100,141,731,3,0*FC50   <CRC OK>
+[  1900.0 us] ... vib=10 lines=19 sec=2 estop=1
+[  2000.0 us] ... vib=10 lines=19 sec=2 estop=1
+[   2027.7 us] NODE> $VIB,10,C,212,300,141,733,2,0*2A21   <CRC OK>
+[  2100.0 us] ... vib=11 lines=20 sec=2 estop=1
+[   2161.3 us] NODE> $VIB,11,C,367,1700,463,735,2,1*9B60   <CRC OK>
+[  2200.0 us] ... vib=12 lines=21 sec=2 estop=1
+[   2291.9 us] NODE> $VIB,12,C,212,300,141,737,2,0*9349   <CRC OK>
+[  2300.0 us] ... vib=13 lines=22 sec=2 estop=1
+[  2400.0 us] ... vib=13 lines=22 sec=2 estop=1
+[   2422.5 us] NODE> $VIB,13,C,212,300,141,738,1,0*0E20   <CRC OK>
+[  2500.0 us] ... vib=14 lines=23 sec=2 estop=1
+[   2553.2 us] NODE> $VIB,14,W,212,300,141,739,1,0*CD2C   <CRC OK>
+[  2600.0 us] ... vib=15 lines=24 sec=2 estop=1
+[  2700.0 us] ... vib=15 lines=24 sec=2 estop=1
+[   2713.8 us] NODE> $VIB,15,W,212,300,141,740,1,0*E73C   <CRC OK>
+[   2772.1 us] NODE> $SUM,16,64*5A18   <CRC OK>
+[   2780.1 us] NODE> DONE
+EVAL motor cycles 278002
+EVAL motor core_edges 212287
+EVAL motor sleep_cycles 65715
+EVAL motor gated_cycles 65715
+EVAL motor wake_count 16
+EVAL motor instructions 185279
+EVAL motor interrupts 41
+EVAL motor irq_latency_avg_x10 6
+EVAL motor irq_latency_max 7
+EVAL motor estop_to_relay_cycles 11285
+EVAL motor crc_errors 0
+EVAL motor frames 24
+[  2800.0 us] ... vib=16 lines=27 sec=2 estop=1
+
+==========================================================================
+ APPLICATION 1: predictive-maintenance motor node
+==========================================================================
+   per  state   rms   peak  crest   temp   rate  flags
+     0      0 212   300    141    650         0      0  seq=0
+  1         0 212   300    141    652    2           0  seq=1
+  2         0 380   1800   473    655    3      1       seq=2
+  3         0 212   300    141    657    2           0  seq=3
+  4         0 459   650    141    660    3           0  seq=4
+  5         0 459   650    141    662    2           0  seq=5
+  6    1      459   650    141    665    3           0  seq=6
+  7    1      777   1100   141    668    3           0  seq=7
+  8    1      777   1100   141    728    60     2       seq=8
+  9    2      777   1100   141    731    3           0  seq=9
+  10   2      212   300    141    733    2           0  seq=10
+  11   2      367   1700   463    735    2      1       seq=11
+  12   2      212   300    141    737    2           0  seq=12
+  13   2      212   300    141    738    1           0  seq=13
+  14   1      212   300    141    739    1           0  seq=14
+  15   1      212   300    141    740    1           0  seq=15
+--------------------------------------------------------------------------
+  boot frame        : received
+  status reply       : received
+  emergency stop     : received ($ESTOP)
+  attack blocked     : YES ($SEC) (sec faults = 2)
+  summary            : received
+  CRC on all frames  : 24 checked, 0 bad
+==========================================================================
+ RESULT : PASS
+$finish called at time : 2800001 ns : File "testbench_codes/app/app_motor_tb.v" Line 222
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Oct 17 18:16:56 2026...

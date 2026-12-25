@@ -1,0 +1,665 @@
+00000000:  000012b7        la   t0, trap_handler
+00000004:  99428293    
+00000008:  30529073        csrw mtvec, t0
+0000000c:  20000437        li   s0, DMEM
+00000010:  00040413    
+00000014:  4000f4b7        li   s1, DEV
+00000018:  00048493    
+0000001c:  20001137        li   sp, 0x20001000
+00000020:  00010113    
+00000024:  05200513        li   a0, 'R'
+00000028:  00a4a223        sw   a0, CONSOLE(s1)
+0000002c:  05600513        li   a0, 'V'
+00000030:  00a4a223        sw   a0, CONSOLE(s1)
+00000034:  03300513        li   a0, '3'
+00000038:  00a4a223        sw   a0, CONSOLE(s1)
+0000003c:  03200513        li   a0, '2'
+00000040:  00a4a223        sw   a0, CONSOLE(s1)
+00000044:  04900513        li   a0, 'I'
+00000048:  00a4a223        sw   a0, CONSOLE(s1)
+0000004c:  00a00513        li   a0, '\n'
+00000050:  00a4a223        sw   a0, CONSOLE(s1)
+00000054:  00100193        li   gp, 1                          # ADD
+00000058:  00f00513        li   a0, 15
+0000005c:  01b00593        li   a1, 27
+00000060:  00b50633        add  a2, a0, a1
+00000064:  02a00f93        li   t6, 42
+00000068:  11f61ae3        bne  a2, t6, fail
+0000006c:  00200193        li   gp, 2                          # ADD overflow wraps
+00000070:  80000537        li   a0, 0x7FFFFFFF
+00000074:  fff50513    
+00000078:  00100593        li   a1, 1
+0000007c:  00b50633        add  a2, a0, a1
+00000080:  80000fb7        li   t6, 0x80000000
+00000084:  000f8f93    
+00000088:  0ff61ae3        bne  a2, t6, fail
+0000008c:  00300193        li   gp, 3                          # SUB
+00000090:  00500513        li   a0, 5
+00000094:  00700593        li   a1, 7
+00000098:  40b50633        sub  a2, a0, a1
+0000009c:  ffe00f93        li   t6, -2
+000000a0:  0df61ee3        bne  a2, t6, fail
+000000a4:  00400193        li   gp, 4                          # AND
+000000a8:  f0f0f537        li   a0, 0xF0F0F0F0
+000000ac:  0f050513    
+000000b0:  0ff015b7        li   a1, 0x0FF00FF0
+000000b4:  ff058593    
+000000b8:  00b57633        and  a2, a0, a1
+000000bc:  00f00fb7        li   t6, 0x00F000F0
+000000c0:  0f0f8f93    
+000000c4:  0bf61ce3        bne  a2, t6, fail
+000000c8:  00500193        li   gp, 5                          # OR
+000000cc:  00b56633        or   a2, a0, a1
+000000d0:  fff10fb7        li   t6, 0xFFF0FFF0
+000000d4:  ff0f8f93    
+000000d8:  0bf612e3        bne  a2, t6, fail
+000000dc:  00600193        li   gp, 6                          # XOR
+000000e0:  00b54633        xor  a2, a0, a1
+000000e4:  ff010fb7        li   t6, 0xFF00FF00
+000000e8:  f00f8f93    
+000000ec:  09f618e3        bne  a2, t6, fail
+000000f0:  00700193        li   gp, 7                          # SLL uses only rs2[4:0] (33 -> 1)
+000000f4:  00300513        li   a0, 3
+000000f8:  02100593        li   a1, 33
+000000fc:  00b51633        sll  a2, a0, a1
+00000100:  00600f93        li   t6, 6
+00000104:  07f61ce3        bne  a2, t6, fail
+00000108:  00800193        li   gp, 8                          # SRL
+0000010c:  80000537        li   a0, 0x80000000
+00000110:  00050513    
+00000114:  01f00593        li   a1, 31
+00000118:  00b55633        srl  a2, a0, a1
+0000011c:  00100f93        li   t6, 1
+00000120:  05f61ee3        bne  a2, t6, fail
+00000124:  00900193        li   gp, 9                          # SRA keeps the sign
+00000128:  00400593        li   a1, 4
+0000012c:  40b55633        sra  a2, a0, a1
+00000130:  f8000fb7        li   t6, 0xF8000000
+00000134:  000f8f93    
+00000138:  05f612e3        bne  a2, t6, fail
+0000013c:  00a00193        li   gp, 10                         # SLT signed: -1 < 1
+00000140:  fff00513        li   a0, -1
+00000144:  00100593        li   a1, 1
+00000148:  00b52633        slt  a2, a0, a1
+0000014c:  00100f93        li   t6, 1
+00000150:  03f616e3        bne  a2, t6, fail
+00000154:  00b00193        li   gp, 11                         # SLTU: 0xFFFFFFFF < 1 is false
+00000158:  00b53633        sltu a2, a0, a1
+0000015c:  020610e3        bnez a2, fail
+00000160:  00c00193        li   gp, 12                         # ADDI negative
+00000164:  06400513        li   a0, 100
+00000168:  f3850613        addi a2, a0, -200
+0000016c:  f9c00f93        li   t6, -100
+00000170:  01f616e3        bne  a2, t6, fail
+00000174:  00d00193        li   gp, 13                         # SLTI
+00000178:  ffb00513        li   a0, -5
+0000017c:  ffc52613        slti a2, a0, -4
+00000180:  00100f93        li   t6, 1
+00000184:  7ff61c63        bne  a2, t6, fail
+00000188:  00e00193        li   gp, 14                         # SLTIU: imm -1 = 0xFFFFFFFF
+0000018c:  00500513        li   a0, 5
+00000190:  fff53613        sltiu a2, a0, -1
+00000194:  00100f93        li   t6, 1
+00000198:  7ff61263        bne  a2, t6, fail
+0000019c:  00f00193        li   gp, 15                         # XORI -1 = NOT
+000001a0:  0f0f1537        li   a0, 0x0F0F0F0F
+000001a4:  f0f50513    
+000001a8:  fff54613        xori a2, a0, -1
+000001ac:  f0f0ffb7        li   t6, 0xF0F0F0F0
+000001b0:  0f0f8f93    
+000001b4:  7df61463        bne  a2, t6, fail
+000001b8:  01000193        li   gp, 16                         # ORI
+000001bc:  10000513        li   a0, 0x100
+000001c0:  0ff56613        ori  a2, a0, 0x0FF
+000001c4:  1ff00f93        li   t6, 0x1FF
+000001c8:  7bf61a63        bne  a2, t6, fail
+000001cc:  01100193        li   gp, 17                         # ANDI
+000001d0:  12345537        li   a0, 0x12345678
+000001d4:  67850513    
+000001d8:  7ff57613        andi a2, a0, 0x7FF
+000001dc:  67800f93        li   t6, 0x678
+000001e0:  79f61e63        bne  a2, t6, fail
+000001e4:  01200193        li   gp, 18                         # SLLI
+000001e8:  00100513        li   a0, 1
+000001ec:  01451613        slli a2, a0, 20
+000001f0:  00100fb7        li   t6, 0x100000
+000001f4:  000f8f93    
+000001f8:  79f61263        bne  a2, t6, fail
+000001fc:  01300193        li   gp, 19                         # SRLI
+00000200:  f0000537        li   a0, 0xF0000000
+00000204:  00050513    
+00000208:  01c55613        srli a2, a0, 28
+0000020c:  00f00f93        li   t6, 0xF
+00000210:  77f61663        bne  a2, t6, fail
+00000214:  01400193        li   gp, 20                         # SRAI
+00000218:  41c55613        srai a2, a0, 28
+0000021c:  fff00f93        li   t6, -1
+00000220:  75f61e63        bne  a2, t6, fail
+00000224:  01500193        li   gp, 21                         # LUI
+00000228:  abcde537        lui  a0, 0xABCDE
+0000022c:  abcdefb7        li   t6, 0xABCDE000
+00000230:  000f8f93    
+00000234:  75f51463        bne  a0, t6, fail
+00000238:  01600193        li   gp, 22                         # AUIPC = PC + (imm << 12)
+0000023c:  00001517        auipc a0, 1
+00000240:  00000fb7        la   t6, auipc_here
+00000244:  23cf8f93    
+00000248:  000013b7        li   t2, 0x1000
+0000024c:  00038393    
+00000250:  007f8fb3        add  t6, t6, t2
+00000254:  73f51463        bne  a0, t6, fail
+00000258:  01700193        li   gp, 23                         # x0 is hardwired to zero
+0000025c:  00500013        addi x0, x0, 5
+00000260:  fffff037        lui  x0, 0xFFFFF
+00000264:  00000513        mv   a0, x0
+00000268:  70051a63        bnez a0, fail
+0000026c:  01800193        li   gp, 24                         # SW / LW
+00000270:  deadc537        li   a0, 0xDEADBEEF
+00000274:  eef50513    
+00000278:  00a42023        sw   a0, 0(s0)
+0000027c:  00042583        lw   a1, 0(s0)
+00000280:  6eb51e63        bne  a0, a1, fail
+00000284:  01900193        li   gp, 25                         # SB writes one byte lane
+00000288:  00042223        sw   zero, 4(s0)
+0000028c:  0ab00513        li   a0, 0xAB
+00000290:  00a40323        sb   a0, 6(s0)
+00000294:  00442583        lw   a1, 4(s0)
+00000298:  00ab0fb7        li   t6, 0x00AB0000
+0000029c:  000f8f93    
+000002a0:  6df59e63        bne  a1, t6, fail
+000002a4:  01a00193        li   gp, 26                         # SH writes upper half
+000002a8:  00042423        sw   zero, 8(s0)
+000002ac:  00001537        li   a0, 0x1234
+000002b0:  23450513    
+000002b4:  00a41523        sh   a0, 10(s0)
+000002b8:  00842583        lw   a1, 8(s0)
+000002bc:  12340fb7        li   t6, 0x12340000
+000002c0:  000f8f93    
+000002c4:  6bf59c63        bne  a1, t6, fail
+000002c8:  01b00193        li   gp, 27                         # LB sign-extends
+000002cc:  80ff8537        li   a0, 0x80FF7F01
+000002d0:  f0150513    
+000002d4:  00a42623        sw   a0, 12(s0)
+000002d8:  00d40583        lb   a1, 13(s0)
+000002dc:  07f00f93        li   t6, 0x7F
+000002e0:  69f59e63        bne  a1, t6, fail
+000002e4:  00e40583        lb   a1, 14(s0)
+000002e8:  fff00f93        li   t6, -1
+000002ec:  69f59863        bne  a1, t6, fail
+000002f0:  00f40583        lb   a1, 15(s0)
+000002f4:  00000fb7        li   t6, 0xFFFFFF80
+000002f8:  f80f8f93    
+000002fc:  69f59063        bne  a1, t6, fail
+00000300:  01c00193        li   gp, 28                         # LBU zero-extends
+00000304:  00f44583        lbu  a1, 15(s0)
+00000308:  08000f93        li   t6, 0x80
+0000030c:  67f59863        bne  a1, t6, fail
+00000310:  01d00193        li   gp, 29                         # LH sign-extends
+00000314:  00e41583        lh   a1, 14(s0)
+00000318:  ffff8fb7        li   t6, 0xFFFF80FF
+0000031c:  0fff8f93    
+00000320:  65f59e63        bne  a1, t6, fail
+00000324:  00c41583        lh   a1, 12(s0)
+00000328:  00008fb7        li   t6, 0x7F01
+0000032c:  f01f8f93    
+00000330:  65f59663        bne  a1, t6, fail
+00000334:  01e00193        li   gp, 30                         # LHU zero-extends
+00000338:  00e45583        lhu  a1, 14(s0)
+0000033c:  00008fb7        li   t6, 0x80FF
+00000340:  0fff8f93    
+00000344:  63f59c63        bne  a1, t6, fail
+00000348:  01f00193        li   gp, 31                         # negative offsets
+0000034c:  01040613        addi a2, s0, 16
+00000350:  5a5a1537        li   a0, 0x5A5A1234
+00000354:  23450513    
+00000358:  fea62e23        sw   a0, -4(a2)
+0000035c:  00c42583        lw   a1, 12(s0)
+00000360:  60b51e63        bne  a0, a1, fail
+00000364:  02000193        li   gp, 32                         # BEQ
+00000368:  00500513        li   a0, 5
+0000036c:  00500593        li   a1, 5
+00000370:  00b50463        beq  a0, a1, t32_ok
+00000374:  6080006f        j    fail
+00000378:  00600593        li   a1, 6
+0000037c:  60b50063        beq  a0, a1, fail
+00000380:  02100193        li   gp, 33                         # BNE
+00000384:  00b51463        bne  a0, a1, t33_ok
+00000388:  5f40006f        j    fail
+0000038c:  00500593        li   a1, 5
+00000390:  5eb51663        bne  a0, a1, fail
+00000394:  02200193        li   gp, 34                         # BLT signed
+00000398:  fff00513        li   a0, -1
+0000039c:  00100593        li   a1, 1
+000003a0:  00b54463        blt  a0, a1, t34_ok
+000003a4:  5d80006f        j    fail
+000003a8:  5ca5ca63        blt  a1, a0, fail
+000003ac:  02300193        li   gp, 35                         # BGE signed (incl. equal)
+000003b0:  00a5d463        bge  a1, a0, t35_a
+000003b4:  5c80006f        j    fail
+000003b8:  5cb55263        bge  a0, a1, fail
+000003bc:  00a55463        bge  a0, a0, t35_b
+000003c0:  5bc0006f        j    fail
+000003c4:  02400193        li   gp, 36                         # BLTU: 1 < 0xFFFFFFFF
+000003c8:  00a5e463        bltu a1, a0, t36_ok
+000003cc:  5b00006f        j    fail
+000003d0:  5ab56663        bltu a0, a1, fail
+000003d4:  02500193        li   gp, 37                         # BGEU
+000003d8:  00b57463        bgeu a0, a1, t37_ok
+000003dc:  5a00006f        j    fail
+000003e0:  58a5fe63        bgeu a1, a0, fail
+000003e4:  02600193        li   gp, 38                         # backward branch loop: 1+..+10 = 55
+000003e8:  00000513        li   a0, 0
+000003ec:  00a00593        li   a1, 10
+000003f0:  00b50533        add  a0, a0, a1
+000003f4:  fff58593        addi a1, a1, -1
+000003f8:  fe059ce3        bnez a1, t38_loop
+000003fc:  03700f93        li   t6, 55
+00000400:  57f51e63        bne  a0, t6, fail
+00000404:  02700193        li   gp, 39                         # JAL + RET
+00000408:  00700513        li   a0, 7
+0000040c:  00800593        li   a1, 8
+00000410:  57c000ef        jal  ra, func_add
+00000414:  00f00f93        li   t6, 15
+00000418:  57f51263        bne  a0, t6, fail
+0000041c:  00000fb7        la   t6, t39_ret
+00000420:  414f8f93    
+00000424:  55f09c63        bne  ra, t6, fail
+00000428:  02800193        li   gp, 40                         # JALR clears bit 0 of target
+0000042c:  00100513        li   a0, 1
+00000430:  00200593        li   a1, 2
+00000434:  000012b7        la   t0, func_add
+00000438:  98c28293    
+0000043c:  001280e7        jalr ra, 1(t0)
+00000440:  00300f93        li   t6, 3
+00000444:  53f51c63        bne  a0, t6, fail
+00000448:  02900193        li   gp, 41                         # JAL link into any rd
+0000044c:  0080066f        jal  a2, t41_tgt
+00000450:  52c0006f        j    fail
+00000454:  00000fb7        la   t6, t41_after
+00000458:  450f8f93    
+0000045c:  53f61063        bne  a2, t6, fail
+00000460:  02a00193        li   gp, 42                         # FENCE / FENCE.I / WFI act as NOPs
+00000464:  00100513        li   a0, 1
+00000468:  0ff0000f        fence
+0000046c:  0000100f        fence.i
+00000470:  10500073        wfi
+00000474:  00150513        addi a0, a0, 1
+00000478:  00200f93        li   t6, 2
+0000047c:  51f51063        bne  a0, t6, fail
+00000480:  02b00193        li   gp, 43                         # CSRRW / CSRR
+00000484:  12345537        li   a0, 0x12345678
+00000488:  67850513    
+0000048c:  34051073        csrw mscratch, a0
+00000490:  340025f3        csrr a1, mscratch
+00000494:  4eb51463        bne  a0, a1, fail
+00000498:  02c00193        li   gp, 44                         # CSRRS returns old value, sets bits
+0000049c:  0f000513        li   a0, 0xF0
+000004a0:  340525f3        csrrs a1, mscratch, a0
+000004a4:  12345fb7        li   t6, 0x12345678
+000004a8:  678f8f93    
+000004ac:  4df59863        bne  a1, t6, fail
+000004b0:  340025f3        csrr a1, mscratch
+000004b4:  12345fb7        li   t6, 0x123456F8
+000004b8:  6f8f8f93    
+000004bc:  4df59063        bne  a1, t6, fail
+000004c0:  02d00193        li   gp, 45                         # CSRRC clears bits
+000004c4:  0ff00513        li   a0, 0xFF
+000004c8:  340535f3        csrrc a1, mscratch, a0
+000004cc:  340025f3        csrr a1, mscratch
+000004d0:  12345fb7        li   t6, 0x12345600
+000004d4:  600f8f93    
+000004d8:  4bf59263        bne  a1, t6, fail
+000004dc:  02e00193        li   gp, 46                         # immediate forms
+000004e0:  340ad5f3        csrrwi a1, mscratch, 21
+000004e4:  12345fb7        li   t6, 0x12345600
+000004e8:  600f8f93    
+000004ec:  49f59863        bne  a1, t6, fail
+000004f0:  34056073        csrsi mscratch, 10                  # 21 | 10 = 31
+000004f4:  3402f073        csrci mscratch, 5                   # 31 & ~5 = 26
+000004f8:  340025f3        csrr a1, mscratch
+000004fc:  01a00f93        li   t6, 26
+00000500:  47f59e63        bne  a1, t6, fail
+00000504:  02f00193        li   gp, 47                         # misa = RV32I, mhartid = 0
+00000508:  30102573        csrr a0, misa
+0000050c:  40000fb7        li   t6, 0x40000100
+00000510:  100f8f93    
+00000514:  47f51463        bne  a0, t6, fail
+00000518:  f1402573        csrr a0, mhartid
+0000051c:  46051063        bnez a0, fail
+00000520:  03000193        li   gp, 48                         # mcycle: one cycle per instruction
+00000524:  b0002573        csrr a0, mcycle
+00000528:  00000013        nop
+0000052c:  00000013        nop
+00000530:  b00025f3        csrr a1, mcycle
+00000534:  40a58633        sub  a2, a1, a0
+00000538:  00300f93        li   t6, 3
+0000053c:  45f61063        bne  a2, t6, fail
+00000540:  03100193        li   gp, 49                         # minstret
+00000544:  b0202573        csrr a0, minstret
+00000548:  00000013        nop
+0000054c:  00000013        nop
+00000550:  b02025f3        csrr a1, minstret
+00000554:  40a58633        sub  a2, a1, a0
+00000558:  00300f93        li   t6, 3
+0000055c:  43f61063        bne  a2, t6, fail
+00000560:  03200193        li   gp, 50                         # ECALL -> cause 11, mepc = ecall
+00000564:  00000073        ecall
+00000568:  10042503        lw   a0, LAST_CAUSE(s0)
+0000056c:  00b00f93        li   t6, 11
+00000570:  41f51663        bne  a0, t6, fail
+00000574:  11042503        lw   a0, LAST_EPC(s0)
+00000578:  00000fb7        la   t6, t50_ecall
+0000057c:  564f8f93    
+00000580:  3ff51e63        bne  a0, t6, fail
+00000584:  03300193        li   gp, 51                         # EBREAK -> cause 3, mtval = pc
+00000588:  00100073        ebreak
+0000058c:  10042503        lw   a0, LAST_CAUSE(s0)
+00000590:  00300f93        li   t6, 3
+00000594:  3ff51463        bne  a0, t6, fail
+00000598:  10442503        lw   a0, LAST_TVAL(s0)
+0000059c:  00000fb7        la   t6, t51_ebreak
+000005a0:  588f8f93    
+000005a4:  3df51c63        bne  a0, t6, fail
+000005a8:  03400193        li   gp, 52                         # undefined custom-0 encoding (funct3 = 7) is illegal
+000005ac:  0000700b        .word 0x0000700B
+000005b0:  10042503        lw   a0, LAST_CAUSE(s0)
+000005b4:  00200f93        li   t6, 2
+000005b8:  3df51263        bne  a0, t6, fail
+000005bc:  10442503        lw   a0, LAST_TVAL(s0)
+000005c0:  00007fb7        li   t6, 0x0000700B
+000005c4:  00bf8f93    
+000005c8:  3bf51a63        bne  a0, t6, fail
+000005cc:  03500193        li   gp, 53                         # all-zero word is illegal
+000005d0:  10042023        sw   zero, LAST_CAUSE(s0)
+000005d4:  00000000        .word 0x00000000
+000005d8:  10042503        lw   a0, LAST_CAUSE(s0)
+000005dc:  00200f93        li   t6, 2
+000005e0:  39f51e63        bne  a0, t6, fail
+000005e4:  03600193        li   gp, 54                         # write to read-only CSR is illegal
+000005e8:  10042023        sw   zero, LAST_CAUSE(s0)
+000005ec:  00500513        li   a0, 5
+000005f0:  f1451073        csrw mhartid, a0
+000005f4:  10042503        lw   a0, LAST_CAUSE(s0)
+000005f8:  00200f93        li   t6, 2
+000005fc:  39f51063        bne  a0, t6, fail
+00000600:  04d00513        li   a0, 77                         # unknown CSR: illegal, rd untouched
+00000604:  7ff02573        csrr a0, 0x7FF
+00000608:  04d00f93        li   t6, 77
+0000060c:  37f51863        bne  a0, t6, fail
+00000610:  03700193        li   gp, 55                         # misaligned LW -> cause 4, rd untouched
+00000614:  05500513        li   a0, 0x55
+00000618:  00240593        addi a1, s0, 2
+0000061c:  0005a503        lw   a0, 0(a1)
+00000620:  05500f93        li   t6, 0x55
+00000624:  35f51c63        bne  a0, t6, fail
+00000628:  10042503        lw   a0, LAST_CAUSE(s0)
+0000062c:  00400f93        li   t6, 4
+00000630:  35f51663        bne  a0, t6, fail
+00000634:  10442503        lw   a0, LAST_TVAL(s0)
+00000638:  34b51263        bne  a0, a1, fail
+0000063c:  03800193        li   gp, 56                         # misaligned SH -> cause 6, no write
+00000640:  02042023        sw   zero, 0x20(s0)
+00000644:  fff00513        li   a0, -1
+00000648:  02a410a3        sh   a0, 0x21(s0)
+0000064c:  02042583        lw   a1, 0x20(s0)
+00000650:  32059663        bnez a1, fail
+00000654:  10042503        lw   a0, LAST_CAUSE(s0)
+00000658:  00600f93        li   t6, 6
+0000065c:  33f51063        bne  a0, t6, fail
+00000660:  03900193        li   gp, 57                         # misaligned SW -> cause 6
+00000664:  10042023        sw   zero, LAST_CAUSE(s0)
+00000668:  02a42123        sw   a0, 0x22(s0)
+0000066c:  10042503        lw   a0, LAST_CAUSE(s0)
+00000670:  00600f93        li   t6, 6
+00000674:  31f51463        bne  a0, t6, fail
+00000678:  03a00193        li   gp, 58                         # jump to non-word target -> cause 0
+0000067c:  00000537        la   a0, t58_target
+00000680:  6ac50513    
+00000684:  00250513        addi a0, a0, 2
+00000688:  06300593        li   a1, 99
+0000068c:  000505e7        jalr a1, 0(a0)                      # traps; link register NOT written
+00000690:  06300f93        li   t6, 99
+00000694:  2ff59463        bne  a1, t6, fail
+00000698:  10042603        lw   a2, LAST_CAUSE(s0)
+0000069c:  2e061063        bnez a2, fail
+000006a0:  10442603        lw   a2, LAST_TVAL(s0)
+000006a4:  2ca61c63        bne  a2, a0, fail
+000006a8:  0080006f        j    t58_done
+000006ac:  2d00006f        j    fail
+000006b0:  03b00193        li   gp, 59                         # mstatus.MPP reads as machine mode
+000006b4:  30002573        csrr a0, mstatus
+000006b8:  00002fb7        li   t6, 0x1800
+000006bc:  800f8f93    
+000006c0:  01f57533        and  a0, a0, t6
+000006c4:  2bf51c63        bne  a0, t6, fail
+000006c8:  03c00193        li   gp, 60                         # peripheral write / read back
+000006cc:  cafec537        li   a0, 0xCAFEBABE
+000006d0:  abe50513    
+000006d4:  00a4a823        sw   a0, SCRATCH(s1)
+000006d8:  0104a583        lw   a1, SCRATCH(s1)
+000006dc:  2ab51063        bne  a0, a1, fail
+000006e0:  03d00193        li   gp, 61                         # LW to device takes 1 + 2 wait cycles
+000006e4:  b0002573        csrr a0, mcycle
+000006e8:  0104a583        lw   a1, SCRATCH(s1)
+000006ec:  b0002673        csrr a2, mcycle
+000006f0:  40a60633        sub  a2, a2, a0
+000006f4:  00400f93        li   t6, 4
+000006f8:  29f61263        bne  a2, t6, fail
+000006fc:  b0202573        csrr a0, minstret                   # but retires only one instruction
+00000700:  0104a583        lw   a1, SCRATCH(s1)
+00000704:  b0202673        csrr a2, minstret
+00000708:  40a60633        sub  a2, a2, a0
+0000070c:  00200f93        li   t6, 2
+00000710:  27f61663        bne  a2, t6, fail
+00000714:  03e00193        li   gp, 62                         # external interrupt
+00000718:  10042423        sw   zero, EXT_CNT(s0)
+0000071c:  00001537        li   a0, 0x800                      # mie.MEIE
+00000720:  80050513    
+00000724:  30451073        csrw mie, a0
+00000728:  30046073        csrsi mstatus, 8                    # mstatus.MIE = 1
+0000072c:  00100513        li   a0, 1
+00000730:  00a4a423        sw   a0, IRQ_EXT(s1)
+00000734:  06400593        li   a1, 100
+00000738:  10842603        lw   a2, EXT_CNT(s0)
+0000073c:  00061863        bnez a2, t62_got
+00000740:  fff58593        addi a1, a1, -1
+00000744:  fe059ae3        bnez a1, t62_wait
+00000748:  2340006f        j    fail
+0000074c:  00100f93        li   t6, 1
+00000750:  23f61663        bne  a2, t6, fail
+00000754:  10042503        lw   a0, LAST_CAUSE(s0)
+00000758:  80000fb7        li   t6, 0x8000000B
+0000075c:  00bf8f93    
+00000760:  21f51e63        bne  a0, t6, fail
+00000764:  30002573        csrr a0, mstatus                    # MRET restored MIE = 1
+00000768:  00857513        andi a0, a0, 8
+0000076c:  20050863        beqz a0, fail
+00000770:  03f00193        li   gp, 63                         # timer interrupt
+00000774:  10042623        sw   zero, TMR_CNT(s0)
+00000778:  08000513        li   a0, 0x80                       # mie.MTIE
+0000077c:  30451073        csrw mie, a0
+00000780:  01e00513        li   a0, 30
+00000784:  00a4a623        sw   a0, TIMER(s1)
+00000788:  0c800593        li   a1, 200
+0000078c:  10c42603        lw   a2, TMR_CNT(s0)
+00000790:  00061863        bnez a2, t63_got
+00000794:  fff58593        addi a1, a1, -1
+00000798:  fe059ae3        bnez a1, t63_wait
+0000079c:  1e00006f        j    fail
+000007a0:  10042503        lw   a0, LAST_CAUSE(s0)
+000007a4:  80000fb7        li   t6, 0x80000007
+000007a8:  007f8f93    
+000007ac:  1df51863        bne  a0, t6, fail
+000007b0:  04000193        li   gp, 64                         # software interrupt
+000007b4:  10042a23        sw   zero, SW_CNT(s0)
+000007b8:  00800513        li   a0, 0x8                        # mie.MSIE
+000007bc:  30451073        csrw mie, a0
+000007c0:  00100513        li   a0, 1
+000007c4:  00a4aa23        sw   a0, MSIP(s1)
+000007c8:  00000013        nop
+000007cc:  00000013        nop
+000007d0:  11442603        lw   a2, SW_CNT(s0)
+000007d4:  00100f93        li   t6, 1
+000007d8:  1bf61263        bne  a2, t6, fail
+000007dc:  10042503        lw   a0, LAST_CAUSE(s0)
+000007e0:  80000fb7        li   t6, 0x80000003
+000007e4:  003f8f93    
+000007e8:  19f51a63        bne  a0, t6, fail
+000007ec:  04100193        li   gp, 65                         # masked interrupt stays pending
+000007f0:  30047073        csrci mstatus, 8                    # MIE = 0
+000007f4:  10042423        sw   zero, EXT_CNT(s0)
+000007f8:  00001537        li   a0, 0x800
+000007fc:  80050513    
+00000800:  30451073        csrw mie, a0
+00000804:  00100513        li   a0, 1
+00000808:  00a4a423        sw   a0, IRQ_EXT(s1)
+0000080c:  01400593        li   a1, 20
+00000810:  fff58593        addi a1, a1, -1
+00000814:  fe059ee3        bnez a1, t65_delay
+00000818:  10842603        lw   a2, EXT_CNT(s0)
+0000081c:  16061063        bnez a2, fail                       # not taken while masked
+00000820:  34402573        csrr a0, mip
+00000824:  00001fb7        li   t6, 0x800
+00000828:  800f8f93    
+0000082c:  01f57533        and  a0, a0, t6
+00000830:  14050663        beqz a0, fail                       # but visible in mip.MEIP
+00000834:  30046073        csrsi mstatus, 8                    # enable -> taken immediately
+00000838:  00000013        nop
+0000083c:  10842603        lw   a2, EXT_CNT(s0)
+00000840:  00100f93        li   t6, 1
+00000844:  13f61c63        bne  a2, t6, fail
+00000848:  04200193        li   gp, 66                         # priority: external before timer
+0000084c:  30047073        csrci mstatus, 8
+00000850:  10042e23        sw   zero, FIRST_CAUSE(s0)
+00000854:  10042423        sw   zero, EXT_CNT(s0)
+00000858:  10042623        sw   zero, TMR_CNT(s0)
+0000085c:  00001537        li   a0, 0x880
+00000860:  88050513    
+00000864:  30451073        csrw mie, a0
+00000868:  00100513        li   a0, 1
+0000086c:  00a4a623        sw   a0, TIMER(s1)
+00000870:  00a4a423        sw   a0, IRQ_EXT(s1)
+00000874:  00000013        nop
+00000878:  00000013        nop
+0000087c:  30046073        csrsi mstatus, 8                    # both pending -> 2 interrupts
+00000880:  00000013        nop
+00000884:  00000013        nop
+00000888:  11c42503        lw   a0, FIRST_CAUSE(s0)
+0000088c:  80000fb7        li   t6, 0x8000000B
+00000890:  00bf8f93    
+00000894:  0ff51463        bne  a0, t6, fail
+00000898:  10842503        lw   a0, EXT_CNT(s0)
+0000089c:  00100f93        li   t6, 1
+000008a0:  0df51e63        bne  a0, t6, fail
+000008a4:  10c42503        lw   a0, TMR_CNT(s0)
+000008a8:  0df51a63        bne  a0, t6, fail
+000008ac:  04300193        li   gp, 67                         # vectored mtvec: ext irq -> base + 4*11
+000008b0:  10042c23        sw   zero, VEC_FLAG(s0)
+000008b4:  00001537        la   a0, vec_table
+000008b8:  a2850513    
+000008bc:  00156513        ori  a0, a0, 1
+000008c0:  30551073        csrw mtvec, a0
+000008c4:  00001537        li   a0, 0x800
+000008c8:  80050513    
+000008cc:  30451073        csrw mie, a0
+000008d0:  00100513        li   a0, 1
+000008d4:  00a4a423        sw   a0, IRQ_EXT(s1)
+000008d8:  00000013        nop
+000008dc:  00000013        nop
+000008e0:  11842503        lw   a0, VEC_FLAG(s0)
+000008e4:  00100f93        li   t6, 1
+000008e8:  09f51a63        bne  a0, t6, fail
+000008ec:  00001537        la   a0, trap_handler               # back to direct mode
+000008f0:  99450513    
+000008f4:  30551073        csrw mtvec, a0
+000008f8:  04400193        li   gp, 68                         # stress: periodic timer interrupts
+000008fc:  10042623        sw   zero, TMR_CNT(s0)              # while running a loop with
+00000900:  08000513        li   a0, 0x80                       # peripheral (wait-state) accesses
+00000904:  30451073        csrw mie, a0
+00000908:  00700513        li   a0, 7
+0000090c:  12a42023        sw   a0, REARM(s0)                  # handler re-arms timer each time
+00000910:  00a4a623        sw   a0, TIMER(s1)
+00000914:  00000513        li   a0, 0                          # sum = 0
+00000918:  06400593        li   a1, 100                        # i = 100
+0000091c:  00b50533        add  a0, a0, a1
+00000920:  00a4a823        sw   a0, SCRATCH(s1)
+00000924:  0104a603        lw   a2, SCRATCH(s1)
+00000928:  04a61a63        bne  a2, a0, fail
+0000092c:  fff58593        addi a1, a1, -1
+00000930:  fe0596e3        bnez a1, t68_loop
+00000934:  12042023        sw   zero, REARM(s0)
+00000938:  30047073        csrci mstatus, 8
+0000093c:  0004a623        sw   zero, TIMER(s1)
+00000940:  00001fb7        li   t6, 5050
+00000944:  3baf8f93    
+00000948:  03f51a63        bne  a0, t6, fail
+0000094c:  10c42503        lw   a0, TMR_CNT(s0)
+00000950:  00a00f93        li   t6, 10
+00000954:  03f54463        blt  a0, t6, fail                   # many interrupts were taken
+00000958:  04f00513        li   a0, 'O'
+0000095c:  00a4a223        sw   a0, CONSOLE(s1)
+00000960:  04b00513        li   a0, 'K'
+00000964:  00a4a223        sw   a0, CONSOLE(s1)
+00000968:  00a00513        li   a0, '\n'
+0000096c:  00a4a223        sw   a0, CONSOLE(s1)
+00000970:  00100513        li   a0, 1
+00000974:  00a4a023        sw   a0, TOHOST(s1)
+00000978:  0000006f        j    pass_loop
+0000097c:  00119513        slli a0, gp, 1
+00000980:  00156513        ori  a0, a0, 1
+00000984:  00a4a023        sw   a0, TOHOST(s1)
+00000988:  0000006f        j    fail_loop
+0000098c:  00b50533        add  a0, a0, a1
+00000990:  00008067        ret
+00000994:  34202f73        csrr t5, mcause
+00000998:  11e42023        sw   t5, LAST_CAUSE(s0)
+0000099c:  11c42e83        lw   t4, FIRST_CAUSE(s0)
+000009a0:  000e9463        bnez t4, th_not_first
+000009a4:  11e42e23        sw   t5, FIRST_CAUSE(s0)
+000009a8:  34302ef3        csrr t4, mtval
+000009ac:  11d42223        sw   t4, LAST_TVAL(s0)
+000009b0:  34102ef3        csrr t4, mepc
+000009b4:  11d42823        sw   t4, LAST_EPC(s0)
+000009b8:  000f4863        bltz t5, th_interrupt               # mcause[31] = 1 -> interrupt
+000009bc:  004e8e93        addi t4, t4, 4                      # exception: skip the instruction
+000009c0:  341e9073        csrw mepc, t4
+000009c4:  30200073        mret
+000009c8:  01ff7f13        andi t5, t5, 31
+000009cc:  00b00e93        li   t4, 11
+000009d0:  01df0c63        beq  t5, t4, th_ext
+000009d4:  00700e93        li   t4, 7
+000009d8:  03df0263        beq  t5, t4, th_timer
+000009dc:  00300e93        li   t4, 3
+000009e0:  03df0a63        beq  t5, t4, th_soft
+000009e4:  f99ff06f        j    fail
+000009e8:  0004a423        sw   zero, IRQ_EXT(s1)              # acknowledge at the source
+000009ec:  10842e83        lw   t4, EXT_CNT(s0)
+000009f0:  001e8e93        addi t4, t4, 1
+000009f4:  11d42423        sw   t4, EXT_CNT(s0)
+000009f8:  30200073        mret
+000009fc:  12042e83        lw   t4, REARM(s0)                  # 0 = stop, N = fire again in N cycles
+00000a00:  01d4a623        sw   t4, TIMER(s1)
+00000a04:  10c42e83        lw   t4, TMR_CNT(s0)
+00000a08:  001e8e93        addi t4, t4, 1
+00000a0c:  11d42623        sw   t4, TMR_CNT(s0)
+00000a10:  30200073        mret
+00000a14:  0004aa23        sw   zero, MSIP(s1)
+00000a18:  11442e83        lw   t4, SW_CNT(s0)
+00000a1c:  001e8e93        addi t4, t4, 1
+00000a20:  11d42a23        sw   t4, SW_CNT(s0)
+00000a24:  30200073        mret
+00000a28:  f6dff06f        j    trap_handler                   # 0  exceptions
+00000a2c:  f69ff06f        j    trap_handler                   # 1
+00000a30:  f65ff06f        j    trap_handler                   # 2
+00000a34:  f61ff06f        j    trap_handler                   # 3  software
+00000a38:  f5dff06f        j    trap_handler                   # 4
+00000a3c:  f59ff06f        j    trap_handler                   # 5
+00000a40:  f55ff06f        j    trap_handler                   # 6
+00000a44:  f51ff06f        j    trap_handler                   # 7  timer
+00000a48:  f4dff06f        j    trap_handler                   # 8
+00000a4c:  f49ff06f        j    trap_handler                   # 9
+00000a50:  f45ff06f        j    trap_handler                   # 10
+00000a54:  0040006f        j    vec_ext                        # 11 external
+00000a58:  00100e13        li   t3, 1
+00000a5c:  11c42c23        sw   t3, VEC_FLAG(s0)
+00000a60:  f35ff06f        j    trap_handler

@@ -1,0 +1,295 @@
+00000000:  20001137        li   sp, STACK_TOP
+00000004:  00010113    
+00000008:  000002b7        la   t0, isr
+0000000c:  30828293    
+00000010:  30529073        csrw mtvec, t0
+00000014:  20000437        li   s0, DMEM_BASE
+00000018:  00040413    
+0000001c:  00042023        sw   zero, TICKS(s0)
+00000020:  00042223        sw   zero, ESTOP(s0)
+00000024:  00042423        sw   zero, RXCNT(s0)
+00000028:  400024b7        li   s1, GPIO_BASE
+0000002c:  00048493    
+00000030:  00100293        li   t0, 1
+00000034:  0054a023        sw   t0, GPIO_DIR(s1)
+00000038:  0054a223        sw   t0, GPIO_OUT(s1)
+0000003c:  000082b7        li   t0, 0x8000
+00000040:  00028293    
+00000044:  0054aa23        sw   t0, GPIO_TRIG(s1)
+00000048:  0054a623        sw   t0, GPIO_IE(s1)
+0000004c:  0054ac23        sw   t0, GPIO_SAFE(s1)
+00000050:  000102b7        li   t0, 0xFFFF
+00000054:  fff28293    
+00000058:  0054a823        sw   t0, GPIO_IP(s1)                 # drop the power-up edge
+0000005c:  40000337        li   t1, UART_BASE
+00000060:  00030313    
+00000064:  00700293        li   t0, UART_EN | UART_RX_IE
+00000068:  00532623        sw   t0, UART_CTRL(t1)
+0000006c:  40004337        li   t1, INTC_BASE
+00000070:  00030313    
+00000074:  00b00293        li   t0, (1 << IRQ_TIMER) | (1 << IRQ_UART) | (1 << IRQ_GPIO)
+00000078:  00532023        sw   t0, INTC_IER(t1)
+0000007c:  01600293        li   t0, 0x16
+00000080:  7c429073        csrw mapcfg, t0
+00000084:  3e700293        li   t0, NPER
+00000088:  7c529073        csrw mapnper, t0
+0000008c:  0f900293        li   t0, WPER
+00000090:  7c629073        csrw mapwper, t0
+00000094:  7c30d073        csrwi mapctl, 1
+00000098:  7c10e073        csrsi mlpctl, 1                      # WFI sleep
+0000009c:  40003337        li   t1, TIMER_BASE
+000000a0:  00030313    
+000000a4:  00f00293        li   t0, TIMER_EN | TIMER_RELOAD | TIMER_IE | TIMER_ADAPT
+000000a8:  00532423        sw   t0, TIMER_CTRL(t1)
+000000ac:  000012b7        li   t0, MIE_MEIE
+000000b0:  80028293    
+000000b4:  30429073        csrw mie, t0
+000000b8:  30046073        csrsi mstatus, MSTATUS_MIE
+000000bc:  00300513        li   a0, 3
+000000c0:  230000ef        jal  ra, wait_ticks
+000000c4:  4f4e2537        print "A NORMAL ok\n"
+000000c8:  04150513    
+000000cc:  2f4000ef    
+000000d0:  4c415537    
+000000d4:  d5250513    
+000000d8:  2e8000ef    
+000000dc:  0a6b7537    
+000000e0:  f2050513    
+000000e4:  2dc000ef    
+000000e8:  7c32d073        csrwi mapctl, 5                      # risk 1
+000000ec:  fc902573        csrr a0, mapstat
+000000f0:  00f57513        andi a0, a0, 0xF
+000000f4:  00500f93        li   t6, 0x5                         # WARNING, DIV 1
+000000f8:  1df51e63        bne  a0, t6, fail
+000000fc:  00500513        li   a0, 5
+00000100:  1f0000ef        jal  ra, wait_ticks
+00000104:  41572537        print "B WARNING ok\n"
+00000108:  04250513    
+0000010c:  2b4000ef    
+00000110:  4e495537    
+00000114:  e5250513    
+00000118:  2a8000ef    
+0000011c:  6b6f2537    
+00000120:  04750513    
+00000124:  29c000ef    
+00000128:  00000537    
+0000012c:  00a50513    
+00000130:  290000ef    
+00000134:  3f594537        print "KEY?"                         # the testbench answers with one byte
+00000138:  54b50513    
+0000013c:  284000ef    
+00000140:  10500073        wfi
+00000144:  00842283        lw   t0, RXCNT(s0)
+00000148:  fe028ce3        beqz t0, wait_rx
+0000014c:  fc902573        csrr a0, mapstat
+00000150:  00357593        andi a1, a0, 3
+00000154:  00100f93        li   t6, 1
+00000158:  17f59e63        bne  a1, t6, fail                    # still WARNING
+0000015c:  00855593        srli a1, a0, 8
+00000160:  00f5f593        andi a1, a1, 0xF
+00000164:  16059863        bnez a1, fail                        # no flag
+00000168:  55204537        print "\nC UART ok\n"
+0000016c:  30a50513    
+00000170:  250000ef    
+00000174:  20545537    
+00000178:  24150513    
+0000017c:  244000ef    
+00000180:  000a7537    
+00000184:  b6f50513    
+00000188:  238000ef    
+0000018c:  3f505537        print "STP?"                         # the testbench pulls pin 15 low
+00000190:  45350513    
+00000194:  22c000ef    
+00000198:  10500073        wfi
+0000019c:  00442283        lw   t0, ESTOP(s0)
+000001a0:  fe028ce3        beqz t0, wait_estop
+000001a4:  fc902573        csrr a0, mapstat
+000001a8:  00357593        andi a1, a0, 3
+000001ac:  00200f93        li   t6, 2
+000001b0:  13f59263        bne  a1, t6, fail                    # CRITICAL
+000001b4:  00855593        srli a1, a0, 8
+000001b8:  0ff5f593        andi a1, a1, 0xFF
+000001bc:  06800f93        li   t6, 0x68                        # reason 6 (ESTOP), flag ESTOP
+000001c0:  11f59a63        bne  a1, t6, fail
+000001c4:  0044a283        lw   t0, GPIO_OUT(s1)
+000001c8:  0012f293        andi t0, t0, 1
+000001cc:  10029463        bnez t0, fail                        # relay open
+000001d0:  7c745073        csrwi mapack, 8                      # GPIO IP already cleared by the ISR
+000001d4:  fc902573        csrr a0, mapstat
+000001d8:  00357593        andi a1, a0, 3
+000001dc:  00100f93        li   t6, 1
+000001e0:  0ff59a63        bne  a1, t6, fail                    # back to WARNING (risk 1 still reported)
+000001e4:  45204537        print "\nD ESTOP ok\n"
+000001e8:  40a50513    
+000001ec:  1d4000ef    
+000001f0:  504f5537    
+000001f4:  45350513    
+000001f8:  1c8000ef    
+000001fc:  0a6b7537    
+00000200:  f2050513    
+00000204:  1bc000ef    
+00000208:  7c30d073        csrwi mapctl, 1                      # risk 0
+0000020c:  fc902573        csrr a0, mapstat
+00000210:  00f57513        andi a0, a0, 0xF
+00000214:  00800f93        li   t6, 0x8                         # NORMAL, DIV 2
+00000218:  0bf51e63        bne  a0, t6, fail
+0000021c:  00300513        li   a0, 3
+00000220:  0d0000ef        jal  ra, wait_ticks
+00000224:  fcd02573        csrr a0, maptrans
+00000228:  00400f93        li   t6, 4
+0000022c:  0bf51463        bne  a0, t6, fail
+00000230:  4f4e2537        print "E NORMAL ok\n"
+00000234:  04550513    
+00000238:  188000ef    
+0000023c:  4c415537    
+00000240:  d5250513    
+00000244:  17c000ef    
+00000248:  0a6b7537    
+0000024c:  f2050513    
+00000250:  170000ef    
+00000254:  40003337        li   t1, TIMER_BASE
+00000258:  00030313    
+0000025c:  00032423        sw   zero, TIMER_CTRL(t1)
+00000260:  30047073        csrci mstatus, MSTATUS_MIE
+00000264:  20638537        print "cyc N/W/C "
+00000268:  96350513    
+0000026c:  154000ef    
+00000270:  2f573537    
+00000274:  f4e50513    
+00000278:  148000ef    
+0000027c:  00002537    
+00000280:  04350513    
+00000284:  13c000ef    
+00000288:  fca02573        csrr a0, mapcycn
+0000028c:  1d0000ef        jal  ra, put_hex
+00000290:  00000537        print " "
+00000294:  02050513    
+00000298:  128000ef    
+0000029c:  fcb02573        csrr a0, mapcycw
+000002a0:  1bc000ef        jal  ra, put_hex
+000002a4:  00000537        print " "
+000002a8:  02050513    
+000002ac:  114000ef    
+000002b0:  fcc02573        csrr a0, mapcycc
+000002b4:  1a8000ef        jal  ra, put_hex
+000002b8:  53415537        print "\nPASS\n"
+000002bc:  00a50513    
+000002c0:  100000ef    
+000002c4:  00001537    
+000002c8:  a5350513    
+000002cc:  0f4000ef    
+000002d0:  0000006f        j    done
+000002d4:  4c494537        print "FAIL\n"
+000002d8:  14650513    
+000002dc:  0e4000ef    
+000002e0:  00000537    
+000002e4:  00a50513    
+000002e8:  0d8000ef    
+000002ec:  fe5ff06f        j    done
+000002f0:  00042303        lw   t1, TICKS(s0)
+000002f4:  00a30333        add  t1, t1, a0
+000002f8:  10500073        wfi
+000002fc:  00042283        lw   t0, TICKS(s0)
+00000300:  fe62cce3        blt  t0, t1, wt_loop
+00000304:  00008067        ret
+00000308:  ff410113        addi sp, sp, -12
+0000030c:  00512023        sw   t0, 0(sp)
+00000310:  00612223        sw   t1, 4(sp)
+00000314:  00712423        sw   t2, 8(sp)
+00000318:  400043b7        li   t2, INTC_BASE
+0000031c:  00038393    
+00000320:  00c3a283        lw   t0, INTC_IVR(t2)
+00000324:  01f2f293        andi t0, t0, 0x1F
+00000328:  00300313        li   t1, IRQ_GPIO
+0000032c:  02628663        beq  t0, t1, isr_gpio
+00000330:  00100313        li   t1, IRQ_UART
+00000334:  04628063        beq  t0, t1, isr_uart
+00000338:  00042303        lw   t1, TICKS(s0)
+0000033c:  00130313        addi t1, t1, 1
+00000340:  00642023        sw   t1, TICKS(s0)
+00000344:  400033b7        li   t2, TIMER_BASE
+00000348:  00038393    
+0000034c:  00100313        li   t1, 1
+00000350:  0063a623        sw   t1, TIMER_STATUS(t2)
+00000354:  03c0006f        j    isr_out
+00000358:  0004a223        sw   zero, GPIO_OUT(s1)              # open the relay first
+0000035c:  00008337        li   t1, 0x8000
+00000360:  00030313    
+00000364:  0064a823        sw   t1, GPIO_IP(s1)
+00000368:  00100313        li   t1, 1
+0000036c:  00642223        sw   t1, ESTOP(s0)
+00000370:  0200006f        j    isr_out
+00000374:  400003b7        li   t2, UART_BASE
+00000378:  00038393    
+0000037c:  0043a303        lw   t1, UART_RX_DATA(t2)
+00000380:  00642623        sw   t1, RXBYTE(s0)
+00000384:  00842303        lw   t1, RXCNT(s0)
+00000388:  00130313        addi t1, t1, 1
+0000038c:  00642423        sw   t1, RXCNT(s0)
+00000390:  00012283        lw   t0, 0(sp)
+00000394:  00412303        lw   t1, 4(sp)
+00000398:  00812383        lw   t2, 8(sp)
+0000039c:  00c10113        addi sp, sp, 12
+000003a0:  30200073        mret
+000003a4:  400002b7        li   t0, UART_BASE
+000003a8:  00028293    
+000003ac:  0082ae03        lw   t3, UART_STATUS(t0)
+000003b0:  001e7e13        andi t3, t3, UART_TX_FULL
+000003b4:  fe0e1ce3        bnez t3, putc_wait
+000003b8:  00a2a023        sw   a0, UART_TX_DATA(t0)
+000003bc:  00008067        ret
+000003c0:  ffc10113        addi sp, sp, -4
+000003c4:  00112023        sw   ra, 0(sp)
+000003c8:  00050313        mv   t1, a0
+000003cc:  0ff37513        andi a0, t1, 0xFF
+000003d0:  00050863        beqz a0, putw_done
+000003d4:  fd1ff0ef        jal  ra, putc
+000003d8:  00835313        srli t1, t1, 8
+000003dc:  fe0318e3        bnez t1, putw_loop
+000003e0:  00012083        lw   ra, 0(sp)
+000003e4:  00410113        addi sp, sp, 4
+000003e8:  00008067        ret
+000003ec:  ffc10113        addi sp, sp, -4
+000003f0:  00112023        sw   ra, 0(sp)
+000003f4:  00050313        mv   t1, a0
+000003f8:  00000e93        li   t4, 0                          # hundreds
+000003fc:  06400293        li   t0, 100
+00000400:  00534863        blt  t1, t0, pd_tens_start
+00000404:  f9c30313        addi t1, t1, -100
+00000408:  001e8e93        addi t4, t4, 1
+0000040c:  ff1ff06f        j    pd_100
+00000410:  000e8663        beqz t4, pd_no_hundreds
+00000414:  030e8513        addi a0, t4, '0'
+00000418:  f8dff0ef        jal  ra, putc
+0000041c:  000e8293        mv   t0, t4                         # remember if hundreds were printed
+00000420:  00000e93        li   t4, 0                          # tens
+00000424:  00a00e13        li   t3, 10
+00000428:  01c34863        blt  t1, t3, pd_tens_out
+0000042c:  ff630313        addi t1, t1, -10
+00000430:  001e8e93        addi t4, t4, 1
+00000434:  ff1ff06f        j    pd_10
+00000438:  00029463        bnez t0, pd_print_tens              # 1x0 must print the 0 in the middle
+0000043c:  000e8663        beqz t4, pd_ones
+00000440:  030e8513        addi a0, t4, '0'
+00000444:  f61ff0ef        jal  ra, putc
+00000448:  03030513        addi a0, t1, '0'
+0000044c:  f59ff0ef        jal  ra, putc
+00000450:  00012083        lw   ra, 0(sp)
+00000454:  00410113        addi sp, sp, 4
+00000458:  00008067        ret
+0000045c:  ffc10113        addi sp, sp, -4
+00000460:  00112023        sw   ra, 0(sp)
+00000464:  00050313        mv   t1, a0
+00000468:  00800e93        li   t4, 8                          # 8 digits
+0000046c:  01c35513        srli a0, t1, 28                     # top nibble
+00000470:  00431313        slli t1, t1, 4
+00000474:  00a00293        li   t0, 10
+00000478:  00554463        blt  a0, t0, ph_digit
+0000047c:  00750513        addi a0, a0, 7                      # 'A' - '0' - 10
+00000480:  03050513        addi a0, a0, '0'
+00000484:  f21ff0ef        jal  ra, putc
+00000488:  fffe8e93        addi t4, t4, -1
+0000048c:  fe0e90e3        bnez t4, ph_loop
+00000490:  00012083        lw   ra, 0(sp)
+00000494:  00410113        addi sp, sp, 4
+00000498:  00008067        ret

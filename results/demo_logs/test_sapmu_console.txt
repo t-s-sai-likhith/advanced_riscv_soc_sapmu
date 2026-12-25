@@ -1,0 +1,37 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Oct 17 18:17:58 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/cpu_top_tb_snap/xsim_script.tcl
+# xsim {cpu_top_tb_snap} -testplusarg IMEM=C:/rvb/tmp_eval/rv_sapmu_eval/enh/test_sapmu.mem -testplusarg TIMEOUT=200000 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/tmp_eval/rv_sapmu_eval/enh/test_sapmu.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 966
+ instret  : 955
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000394  x2 =00000000  x3 =00000011
+  x4 =00000000  x5 =00000050  x6 =5a5ac3c3  x7 =00000000
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000000
+  x12=00000000  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=00000000  x19=00000002
+  x20=00000000  x21=00000000  x22=00000000  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=0000000e
+  x28=00000000  x29=0000038c  x30=00000018  x31=00000116
+==================================================
+$finish called at time : 26875 ns : File "testbench_codes/cpu/cpu_top_tb.v" Line 417
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Oct 17 18:18:00 2026...

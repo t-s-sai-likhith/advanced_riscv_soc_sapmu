@@ -1,0 +1,122 @@
+00000000:  000002b7        la   t0, trap_handler
+00000004:  1c828293    
+00000008:  30529073        csrw mtvec, t0
+0000000c:  20000437        li   s0, DMEM
+00000010:  00040413    
+00000014:  4000f4b7        li   s1, DEV
+00000018:  00048493    
+0000001c:  00100193        li   gp, 1                          # reset values
+00000020:  7c202573        csrr a0, meccinj
+00000024:  18051a63        bnez a0, fail
+00000028:  fc702573        csrr a0, mecccorr
+0000002c:  18051663        bnez a0, fail
+00000030:  fc802573        csrr a0, meccunc
+00000034:  18051263        bnez a0, fail
+00000038:  00200193        li   gp, 2                          # 1-bit error corrected
+0000003c:  13572937        li   s2, 0x13572468
+00000040:  46890913    
+00000044:  7c20d073        csrwi meccinj, 1
+00000048:  21242023        sw   s2, W1(s0)                     # stored with bit 0 flipped
+0000004c:  7c202573        csrr a0, meccinj
+00000050:  16051463        bnez a0, fail                       # used up by the store
+00000054:  20042583        lw   a1, W1(s0)
+00000058:  17259063        bne  a1, s2, fail                   # corrected value
+0000005c:  fc702573        csrr a0, mecccorr
+00000060:  00100f93        li   t6, 1
+00000064:  15f51a63        bne  a0, t6, fail
+00000068:  00300193        li   gp, 3                          # scrubbed
+0000006c:  20042583        lw   a1, W1(s0)
+00000070:  15259463        bne  a1, s2, fail
+00000074:  fc702573        csrr a0, mecccorr
+00000078:  00100f93        li   t6, 1
+0000007c:  13f51e63        bne  a0, t6, fail                   # nothing left to correct
+00000080:  00400193        li   gp, 4                          # byte / half loads
+00000084:  7c20d073        csrwi meccinj, 1
+00000088:  21242223        sw   s2, W2(s0)
+0000008c:  20444583        lbu  a1, W2(s0)
+00000090:  06800f93        li   t6, 0x68
+00000094:  13f59263        bne  a1, t6, fail
+00000098:  7c20d073        csrwi meccinj, 1
+0000009c:  21242223        sw   s2, W2(s0)
+000000a0:  20641583        lh   a1, W2+2(s0)
+000000a4:  00001fb7        li   t6, 0x1357
+000000a8:  357f8f93    
+000000ac:  11f59663        bne  a1, t6, fail
+000000b0:  fc702573        csrr a0, mecccorr
+000000b4:  00300f93        li   t6, 3
+000000b8:  11f51063        bne  a0, t6, fail
+000000bc:  00500193        li   gp, 5                          # 2-bit error -> exception 26
+000000c0:  05500593        li   a1, 0x55
+000000c4:  7c215073        csrwi meccinj, 2
+000000c8:  21242423        sw   s2, W3(s0)
+000000cc:  10042023        sw   zero, LAST_CAUSE(s0)
+000000d0:  20842583        lw   a1, W3(s0)                     # traps, a1 must keep 0x55
+000000d4:  05500f93        li   t6, 0x55
+000000d8:  0ff59063        bne  a1, t6, fail
+000000dc:  10042503        lw   a0, LAST_CAUSE(s0)
+000000e0:  01a00f93        li   t6, 26
+000000e4:  0df51a63        bne  a0, t6, fail
+000000e8:  10442503        lw   a0, LAST_TVAL(s0)
+000000ec:  20840f93        addi t6, s0, W3
+000000f0:  0df51463        bne  a0, t6, fail                   # mtval = address
+000000f4:  fc802573        csrr a0, meccunc
+000000f8:  00100f93        li   t6, 1
+000000fc:  0bf51e63        bne  a0, t6, fail
+00000100:  00600193        li   gp, 6                          # byte store into the bad word -> 26
+00000104:  10042023        sw   zero, LAST_CAUSE(s0)
+00000108:  212404a3        sb   s2, W3+1(s0)
+0000010c:  10042503        lw   a0, LAST_CAUSE(s0)
+00000110:  01a00f93        li   t6, 26
+00000114:  0bf51263        bne  a0, t6, fail
+00000118:  fc802573        csrr a0, meccunc
+0000011c:  00200f93        li   t6, 2
+00000120:  09f51c63        bne  a0, t6, fail
+00000124:  00700193        li   gp, 7                          # full store repairs it
+00000128:  0badf2b7        li   t0, 0x0BADF00D
+0000012c:  00d28293    
+00000130:  20542423        sw   t0, W3(s0)
+00000134:  10042023        sw   zero, LAST_CAUSE(s0)
+00000138:  20842583        lw   a1, W3(s0)
+0000013c:  06559e63        bne  a1, t0, fail
+00000140:  10042503        lw   a0, LAST_CAUSE(s0)
+00000144:  06051a63        bnez a0, fail
+00000148:  00800193        li   gp, 8                          # byte store into a 1-bit-error word
+0000014c:  112232b7        li   t0, 0x11223344
+00000150:  34428293    
+00000154:  7c20d073        csrwi meccinj, 1
+00000158:  20542623        sw   t0, W4(s0)                     # stored as 0x11223345 + check bits of 0x11223344
+0000015c:  0ab00313        li   t1, 0xAB
+00000160:  20640723        sb   t1, W4+2(s0)                   # merge into the CORRECTED word
+00000164:  20c42583        lw   a1, W4(s0)
+00000168:  11ab3fb7        li   t6, 0x11AB3344
+0000016c:  344f8f93    
+00000170:  05f59463        bne  a1, t6, fail
+00000174:  fc702573        csrr a0, mecccorr
+00000178:  00400f93        li   t6, 4
+0000017c:  03f51e63        bne  a0, t6, fail
+00000180:  00900193        li   gp, 9                          # bus stores do not consume meccinj
+00000184:  7c20d073        csrwi meccinj, 1
+00000188:  0054a823        sw   t0, SCRATCH(s1)
+0000018c:  7c202573        csrr a0, meccinj
+00000190:  00100f93        li   t6, 1
+00000194:  03f51263        bne  a0, t6, fail
+00000198:  20542023        sw   t0, W1(s0)                     # this one takes it
+0000019c:  7c202573        csrr a0, meccinj
+000001a0:  00051c63        bnez a0, fail
+000001a4:  20042583        lw   a1, W1(s0)
+000001a8:  00559863        bne  a1, t0, fail
+000001ac:  00100513        li   a0, 1
+000001b0:  00a4a023        sw   a0, TOHOST(s1)
+000001b4:  0000006f        j    pass_loop
+000001b8:  00119513        slli a0, gp, 1
+000001bc:  00156513        ori  a0, a0, 1
+000001c0:  00a4a023        sw   a0, TOHOST(s1)
+000001c4:  0000006f        j    fail_loop
+000001c8:  34202f73        csrr t5, mcause
+000001cc:  11e42023        sw   t5, LAST_CAUSE(s0)
+000001d0:  34302ef3        csrr t4, mtval
+000001d4:  11d42223        sw   t4, LAST_TVAL(s0)
+000001d8:  34102ef3        csrr t4, mepc
+000001dc:  004e8e93        addi t4, t4, 4
+000001e0:  341e9073        csrw mepc, t4
+000001e4:  30200073        mret

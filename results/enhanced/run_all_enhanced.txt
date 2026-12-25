@@ -1,0 +1,1762 @@
+﻿Vivado : E:\VIVADO\2025.2\Vivado\bin
+Build  : C:\rvb\new_reg
+Compiling CPU + peripherals + SoC + all testbenches ...
+
+######## adaptive_power_ctrl_tb
+=== adaptive_power_ctrl_tb ===
+-- 1 reset / CSR map / pass-through
+-- 2 NORMAL (reduced rate) -> WARNING -> NORMAL
+-- 3 warning divider clamp, WARN_SLEEP = 0
+-- 4 RISK 3 -> stored 2 -> CRITICAL
+-- 5 hardware critical overrides software, ack
+-- 6 simultaneous risk write + hardware fault
+-- 7 core events need a core edge
+-- 8 safety event: level, set wins, captured asleep
+-- 9 ECC warning policy
+-- 10 sampling periods
+-- 11 CSR write needs a core edge, escalate pulse
+-- 12 disable from WARNING
+-- 14 counters vs testbench counts
+     cycles N/W/C = 100/29/37, transitions = 33
+-- 13 LOCK
+
+  120 checks
+ RESULT : PASS
+
+######## alu_control_tb
+=== alu_control_tb ===
+PASS = 22  FAIL = 0
+RESULT : PASS
+
+######## alu_operand_mux_tb
+=== alu_operand_mux_tb ===
+PASS = 4  FAIL = 0
+RESULT : PASS
+
+######## alu_tb
+=== alu_tb ===
+PASS = 5016  FAIL = 0
+RESULT : PASS
+
+######## branch_unit_tb
+=== branch_unit_tb ===
+PASS = 2696  FAIL = 0
+RESULT : PASS
+
+######## cpu_control_tb
+=== cpu_control_tb ===
+PASS = 41  FAIL = 0
+RESULT : PASS
+
+######## cpu_datapath_tb
+=== cpu_datapath_tb ===
+PASS = 11  FAIL = 0
+RESULT : PASS
+
+######## cpu_power_tb
+===========================================================================================
+ LOW-POWER CPU vs NORMAL CPU  -  same program (lp_demo: 8 periods x 16 samples)
+===========================================================================================
+  period  avg   min   max   checksum      (results of both CPUs, must be identical)
+   1      718   615   842   595862fc       same
+   2      755   669   838   37aa818e       same
+   3      742   623   852   e27df7b4       same
+   4      696   611   797   670b7b9d       same
+   5      744   629   844   0b8647d9       same
+   6      700   608   840   44479891       same
+   7      731   621   834   4ab2b4d9       same
+   8      725   610   840   e58378cc       same
+-------------------------------------------------------------------------------------------
+                                               NORMAL CPU  LOW-POWER CPU     saving
+-------------------------------------------------------------------------------------------
+  run time (clock cycles)                           12122          12112
+  time asleep (core clock off)                       0.0%          75.1%
+  ---- clock edges per domain ----
+  (2) core clock edges                              12122           3019     75.1 %
+  (3) CSR control-register clock                    12122              2    100.0 %
+  (3) security-unit clock                           12122              2    100.0 %
+  (4) register-file flip-flop clocks             12025024          62048     99.5 %
+  ---- switching activity (bit toggles) ----
+  (5) register read ports rs1+rs2                   23632          22226      5.9 %
+  (6) ALU inputs                                    28911          20611     28.7 %
+  (7) data-memory address + read port               35444           1845     94.8 %
+  (7) instruction-memory reads                      12122           2664     78.0 %
+  (8) external bus address + data                   45526            570     98.7 %
+  ---- totals ----
+  CLOCKED FLIP-FLOP EDGES (clock power)          24074292        3674317     84.7 %
+  DATA TOGGLES (logic power)                       133513          45252     66.1 %
+===========================================================================================
+  (9) counter inhibit and (10) clock divider: see test_lowpower_cpu (cpu_top_tb)
+
+ RESULT : PASS  (identical results, clock activity -84.7 %, data activity -66.1 %)
+
+######## cpu_top_tb (test_rv32i)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_rv32i.mem
+==================================================
+RV32I
+OK
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 8885
+ instret  : 7511
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000440  x2 =20001000  x3 =00000044
+  x4 =00000000  x5 =0000098c  x6 =00000000  x7 =00001000
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000000
+  x12=000013ba  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=00000000  x19=00000000
+  x20=00000000  x21=00000000  x22=00000000  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=00000000
+  x28=00000001  x29=0000012b  x30=00000007  x31=0000000a
+==================================================
+
+######## cpu_top_tb (test_security)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_security.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 2184
+ instret  : 1988
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000268  x2 =20001000  x3 =0000000a
+  x4 =00000000  x5 =00000090  x6 =000002d4  x7 =20001000
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000000
+  x12=00000348  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=00000000  x19=00000000
+  x20=0000dead  x21=0000016c  x22=00000073  x23=00000073
+  x24=00000875  x25=00000000  x26=00000000  x27=00000000
+  x28=00000018  x29=0000003f  x30=80000007  x31=0000000b
+==================================================
+
+######## cpu_top_tb (test_lowpower_cpu)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_lowpower_cpu.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 2576
+ instret  : 2555
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000208  x2 =00000000  x3 =0000000c
+  x4 =00000000  x5 =00000006  x6 =00000002  x7 =000007bb
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=09ab8473
+  x12=0135708e  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=00000102  x19=00000000
+  x20=0000086e  x21=00000986  x22=00000004  x23=15c1e7a1
+  x24=00000118  x25=0000058f  x26=00000000  x27=00000000
+  x28=00000003  x29=00000007  x30=80000003  x31=80000003
+==================================================
+
+######## cpu_top_tb (test_custom)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_custom.mem
+==================================================
+
+  benchmark            software   custom    speed-up
+  B1 CRC-16 32 bytes     1760      196     8.9 x
+  B2 RMS 32 samples      5520      245     22.5 x
+  B3 min/max of 32        271      262     1.0 x
+  B4 FIR 16 taps         1283      131     9.7 x
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 24363
+ instret  : 23627
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =000006f0  x2 =20001000  x3 =00000014
+  x4 =00000000  x5 =00000004  x6 =00000010  x7 =000000ff
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000039
+  x12=00000030  x13=000007e4  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=00000010  x19=00000007
+  x20=00004cd9  x21=000051dc  x22=fff34e96  x23=000051dd
+  x24=00005260  x25=000007e4  x26=00000503  x27=00000083
+  x28=0000000a  x29=00000009  x30=00000000  x31=00000001
+==================================================
+
+######## cpu_top_tb (test_ecc)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_ecc.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 129
+ instret  : 123
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000000  x2 =00000000  x3 =00000009
+  x4 =00000000  x5 =11223344  x6 =000000ab  x7 =00000000
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=11223344
+  x12=00000000  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=13572468  x19=00000000
+  x20=00000000  x21=00000000  x22=00000000  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=00000000
+  x28=00000000  x29=0000010c  x30=0000001a  x31=00000001
+==================================================
+
+######## cpu_top_tb (test_pmp)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_pmp.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 238
+ instret  : 228
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000000  x2 =00000000  x3 =00000009
+  x4 =00000000  x5 =00010000  x6 =0badc0de  x7 =000002bc
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=000002bc
+  x12=00000000  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=08000107  x19=000000af
+  x20=00000000  x21=00000204  x22=00000000  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=00000000
+  x28=00000001  x29=000002bc  x30=00000001  x31=88019099
+==================================================
+
+######## cpu_top_tb (sensor_avg)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/sensor_avg.mem
+==================================================
+TEMP HIGH
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 508
+ instret  : 486
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =0000009c  x2 =00000000  x3 =00000002
+  x4 =00000000  x5 =0000001e  x6 =00000020  x7 =0000001f
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=0000000a
+  x12=00000023  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=20000200  x19=00000000
+  x20=00000020  x21=0000001e  x22=00000001  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=00000000
+  x28=00000000  x29=00000000  x30=00000000  x31=00000001
+==================================================
+
+######## cpu_top_tb (test_sapmu)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_sapmu.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 966
+ instret  : 955
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000394  x2 =00000000  x3 =00000011
+  x4 =00000000  x5 =00000050  x6 =5a5ac3c3  x7 =00000000
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000000
+  x12=00000000  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=00000000  x19=00000002
+  x20=00000000  x21=00000000  x22=00000000  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=0000000e
+  x28=00000000  x29=0000038c  x30=00000018  x31=00000116
+==================================================
+
+######## cpu_top_tb (test_sec_strict)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_sec_strict.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 1306
+ instret  : 1300
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =000001dc  x2 =20001000  x3 =00000009
+  x4 =00000000  x5 =00000002  x6 =00000000  x7 =00000000
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000000
+  x12=00000000  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=00000000  x19=00000000
+  x20=00000000  x21=00000000  x22=00000000  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=00000000
+  x28=00000000  x29=00000274  x30=00000000  x31=00000100
+==================================================
+
+######## cpu_top_tb (test_pmp_dd)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_pmp_dd.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 367
+ instret  : 351
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000244  x2 =00000000  x3 =00000008
+  x4 =00000000  x5 =00000081  x6 =40000000  x7 =00000000
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000005
+  x12=20000800  x13=00000000  x14=00000000  x15=00000000
+  x16=00000000  x17=00000000  x18=0000000a  x19=20000800
+  x20=00000000  x21=00000000  x22=00000000  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=00000000
+  x28=00000000  x29=00000234  x30=00000005  x31=20000800
+==================================================
+
+######## cpu_top_tb (test_wfi_isqrt)
+==================================================
+ RV32I CPU - SYSTEM TEST  (bus wait states = 2)
+ program : C:/rvb/new_reg/test_wfi_isqrt.mem
+==================================================
+
+--------------------------------------------------
+ RESULT : PASS
+ cycles   : 408
+ instret  : 269
+--------------------------------------------------
+ Register file:
+  x 0=00000000  x1 =00000000  x2 =00000000  x3 =00000009
+  x4 =00000000  x5 =00000019  x6 =ffffffff  x7 =00000031
+  x8 =20000000  x9 =4000f000  x10=00000001  x11=00000703
+  x12=0000abcd  x13=00000034  x14=fffffffb  x15=fffffffb
+  x16=0000947e  x17=00000000  x18=00000045  x19=00000012
+  x20=00000000  x21=00000000  x22=00000000  x23=00000000
+  x24=00000000  x25=00000000  x26=00000000  x27=00000000
+  x28=00000003  x29=00000007  x30=80000003  x31=00000703
+==================================================
+
+######## csr_unit_tb
+=== csr_unit_tb ===
+PASS = 33  FAIL = 0
+RESULT : PASS
+
+######## custom_unit_tb
+==================================================
+ UNIT TEST: custom_unit
+==================================================
+  single-cycle instructions : 6 x 2000 random operand sets
+  operand isolation          : idle blocks see zeros
+  isqrt                      : 309 values, result and 17-cycle latency
+  trap in the first cycle    : isqrt not started, re-run OK
+--------------------------------------------------
+ checks : 14628   errors : 0
+ RESULT : PASS
+==================================================
+
+######## data_mem_tb
+=== data_mem_tb ===
+PASS = 9  FAIL = 0
+RESULT : PASS
+
+######## ecc_fault_tb
+==========================================================================
+ FAULT-INJECTION CAMPAIGN  -  CPU with ECC vs CPU without ECC
+==========================================================================
+  fault-free run: 8546 cycles, signature 489dabf9 (both CPUs)
+  faults        : 200 single-bit + 100 double-bit, same list for both CPUs
+--------------------------------------------------------------------------
+  CPU       fault     runs    masked corrected detected    SDC  crash  hang
+--------------------------------------------------------------------------
+  no ECC    1-bit      200       117         0        0     76      1     6
+  ECC       1-bit      200       124        76        0      0      0     0
+  no ECC    2-bit      100        45         0        0     50      2     3
+  ECC       2-bit      100        45         0       55      0      0     0
+--------------------------------------------------------------------------
+  SDC = silent data corruption: wrong result and nobody noticed
+  ECC CPU   : every single-bit fault corrected or harmless, every double-bit
+              fault detected or harmless  -> YES
+  no-ECC CPU: 83 of 200 single-bit faults gave a wrong result / crash / hang
+==========================================================================
+ RESULT : PASS
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:04:12 . Memory (MB): peak = 218.781 ; gain = 0.000
+
+######## ecc_tb
+==================================================
+ UNIT TEST: SEC-DED ECC (register file + data memory)
+==================================================
+  register file: 39 single-bit positions corrected + scrubbed
+  register file: 300 double-bit errors detected (unc)
+  data memory  : 39 single-bit positions corrected + scrubbed
+  data memory  : 200 double-bit errors detected, byte RMW correct
+  data memory  : error injection 1-bit / 2-bit works
+--------------------------------------------------
+ checks : 742   errors : 0
+ RESULT : PASS
+==================================================
+
+######## immediate_generator_tb
+=== immediate_generator_tb ===
+PASS = 20  FAIL = 0
+RESULT : PASS
+
+######## instr_mem_tb
+=== instr_mem_tb ===
+WARNING: Too many words specified in data file test_rv32i.mem
+PASS = 5  FAIL = 0
+RESULT : PASS
+
+######## isqrt_corner_tb
+=== isqrt_corner_tb ===
+  104 checks
+ RESULT : PASS
+
+######## load_store_unit_tb
+=== load_store_unit_tb ===
+PASS = 26  FAIL = 0
+RESULT : PASS
+
+######## main_control_tb
+=== main_control_tb ===
+PASS = 132  FAIL = 0
+RESULT : PASS
+
+######## pc_select_mux_tb
+=== pc_select_mux_tb ===
+PASS = 6  FAIL = 0
+RESULT : PASS
+
+######## pc_tb
+=== pc_tb ===
+PASS = 7  FAIL = 0
+RESULT : PASS
+
+######## pmp_unit_tb
+==================================================
+ UNIT TEST: pmp_unit
+==================================================
+  NAPOT : 30 region sizes (8 B .. 4 GB), boundaries exact
+  TOR / NA4 / priority : correct
+  lock rules / WARL    : correct
+--------------------------------------------------
+ checks : 132   errors : 0
+ RESULT : PASS
+==================================================
+
+######## reg_file_tb
+=== reg_file_tb ===
+PASS = 101  FAIL = 0
+RESULT : PASS
+
+######## security_strict_tb
+=== security_strict_tb ===
+  99 checks
+ RESULT : PASS
+
+######## security_unit_tb
+=== security_unit_tb ===
+[1] reset state
+  PASS  msecctl (enable + trap) = 0x3
+  PASS  msecstat (empty) = 0x0
+  PASS  msecfaults = 0x0
+[2] nested matching calls/returns
+  PASS  depth after 3 calls = 0x3
+  PASS  return 3 ok = 0x0
+  PASS  return 2 ok = 0x0
+  PASS  return 1 ok = 0x0
+  PASS  depth back to 0 = 0x0
+  PASS  no faults = 0x0
+[3] tampered return address
+  PASS  violation detected = 0x1
+  PASS  trap requested = 0x1
+  PASS  fault counter = 0x1
+  PASS  expected return address = 0x444
+  PASS  attempted return address = 0xbad
+  PASS  entry consumed = 0x0
+[4] return without a matching call
+  PASS  underflow is a violation = 0x1
+  PASS  fault counter = 0x2
+[5] overflow: 20-deep call chain
+  PASS  depth saturates at 16 = 0x10
+  PASS  overflowed flag = 0x1
+  PASS  4 entries lost = 0x4
+  PASS  20 returns, no false alarm
+  PASS  lost count back to 0 = 0x0
+  PASS  fault counter unchanged = 0x2
+[6] monitor mode (enable, no trap)
+  PASS  violation detected = 0x1
+  PASS  no trap in monitor mode = 0x0
+  PASS  still counted = 0x3
+[7] protection disabled
+  PASS  no push when disabled = 0x0
+  PASS  no check when disabled = 0x0
+[8] clear command
+  PASS  stack cleared = 0x0
+  PASS  faults cleared = 0x0
+  PASS  mode kept = 0x3
+[9] instruction that does not complete (e.g. interrupted)
+  PASS  no push without commit = 0x0
+[10] CSR decode
+  PASS  0x7C0 hit = 0x1
+  PASS  0xFC3 hit = 0x1
+  PASS  0x7FF not a security CSR = 0x0
+  PASS  mstatus not a security CSR = 0x0
+
+PASS = 36  FAIL = 0
+RESULT : PASS
+
+######## wb_mux_tb
+=== wb_mux_tb ===
+PASS = 6  FAIL = 0
+RESULT : PASS
+
+######## apb_bus_tb
+=== apb_bus_tb ===
+[1] write + read every slave; access time = 2 + wait states
+  PASS  write cycles = 0x2
+  PASS  no error = 0x0
+  PASS  read back from the right slave = 0xc0de0000
+  PASS  read cycles = 0x2
+  PASS  write cycles = 0x3
+  PASS  no error = 0x0
+  PASS  read back from the right slave = 0xc0de0001
+  PASS  read cycles = 0x3
+  PASS  write cycles = 0x4
+  PASS  no error = 0x0
+  PASS  read back from the right slave = 0xc0de0002
+  PASS  read cycles = 0x4
+  PASS  write cycles = 0x5
+  PASS  no error = 0x0
+  PASS  read back from the right slave = 0xc0de0003
+  PASS  read cycles = 0x5
+  PASS  write cycles = 0x6
+  PASS  no error = 0x0
+  PASS  read back from the right slave = 0xc0de0004
+  PASS  read cycles = 0x6
+[2] slaves are independent (same offset, different data)
+  PASS  reset pattern of slave (offset 4) = 0x5a000001
+  PASS  reset pattern of slave (offset 4) = 0x5a000101
+  PASS  reset pattern of slave (offset 4) = 0x5a000201
+  PASS  reset pattern of slave (offset 4) = 0x5a000301
+  PASS  reset pattern of slave (offset 4) = 0x5a000401
+[3] PSTRB carries byte strobes on writes
+  PASS  PSTRB during write = 0x1
+  PASS  PSTRB = 0 on reads = 0x0
+[4] unmapped addresses -> error in 1 cycle, no PSEL
+  PASS  error for 0x4000_5000 = 0x1
+  PASS  completes immediately = 0x1
+  PASS  read data 0 = 0x0
+  PASS  error for 0x5000_0000 = 0x1
+  PASS  no slave was selected = 0x0
+[5] PSLVERR from slave 4 reaches the CPU
+  PASS  cpu_error from PSLVERR = 0x1
+  PASS  no error at other offsets = 0x0
+[6] 20 back-to-back random accesses
+[7] APB protocol checker
+  PASS  protocol violations = 0x0
+
+PASS = 55  FAIL = 0
+RESULT : PASS
+
+######## gpio_apb_tb
+=== gpio_apb_tb ===
+[1] reset values
+  PASS  DIR = 0x0
+  PASS  OUT = 0x0
+  PASS  IE = 0x0
+  PASS  all pins are inputs = 0x0
+  PASS  irq = 0x0
+[2] outputs: pins 0-7 output, OUT = A5A5
+  PASS  gpio_oe = 0xff
+  PASS  gpio_out = 0xa5a5
+  PASS  OUT read back = 0xa5a5
+[3] inputs: pins 8-15 = 0x12, outputs read back own value
+  PASS  IN = {pins 15-8, OUT 7-0} = 0x12a5
+[4] synchronizer: new input visible after 2 clocks
+  PASS  after 1 clock: old value = 0x12
+  PASS  after 2 clocks: new value = 0x34
+[5] rising-edge interrupt on pin 8
+  PASS  IP[8] set by rising edge = 0x100
+  PASS  irq = 0x1
+  PASS  falling edge does not set again = 0x100
+  PASS  IP[8] cleared (W1C) = 0x0
+  PASS  irq cleared = 0x0
+[6] falling-edge interrupt on pin 9
+  PASS  rising edge ignored (TRIG=falling) = 0x0
+  PASS  IP[9] set by falling edge = 0x200
+  PASS  irq = 0x1
+[7] disabled pin: pending but no irq until enabled
+  PASS  IP[10] pending = 0x400
+  PASS  irq masked by IE = 0x0
+  PASS  irq after enabling IE[10] = 0x1
+[8] edges on OUTPUT pins never interrupt
+  PASS  no IP for output pin = 0x0
+  PASS  irq = 0x0
+[9] toggle all outputs (blink)
+  PASS  gpio_out after toggle = 0xf0f0
+  PASS  never an error = 0x0
+
+PASS = 26  FAIL = 0
+RESULT : PASS
+
+######## gpio_safe_tb
+=== gpio_safe_tb ===
+[1] SAFE register
+  PASS  SAFE reset = 0x0
+  PASS  SAFE stores WIDTH bits = 0x8001
+  PASS  no event without pending edge = 0x0
+[2] falling edge on pin 15, IE = 0
+  PASS  safety_evt with IE = 0 = 0x1
+  PASS  no irq (IE = 0) = 0x0
+[3] level until W1C, only selected pins
+  PASS  still pending after the pin returns = 0x1
+  PASS  cleared by W1C = 0x0
+  PASS  pin 3 pending = 0x8
+  PASS  pin 3 does not raise the safety event = 0x0
+[4] edge during the clear is not lost
+  PASS  edge in the clear cycle kept in IP = 0x1
+  PASS  and the safety event stays = 0x1
+[5] output pins never raise it
+  PASS  output toggles: no event = 0x0
+
+PASS = 12  FAIL = 0
+RESULT : PASS
+
+######## intc_apb_tb
+=== intc_apb_tb ===
+[1] reset values
+  PASS  IER = 0x0
+  PASS  IPR = 0x0
+  PASS  IVR (valid = 0) = 0x0
+  PASS  TYPE (all level) = 0x0
+  PASS  irq_out = 0x0
+[2] level source 2: masked, then enabled, then released
+  PASS  IPR shows source 2 = 0x4
+  PASS  masked by IER = 0x0
+  PASS  irq_out when enabled = 0x1
+  PASS  IVR = valid, id 2 = 0x80000002
+  PASS  level source released at peripheral = 0x0
+  PASS  IPR follows the line = 0x0
+[3] priority: sources 5 and 3 -> 3 first
+  PASS  IVR id 3 (higher priority) = 0x80000003
+  PASS  IVR id 5 after 3 cleared = 0x80000005
+  PASS  source 0 beats everyone = 0x80000000
+[4] edge source 1: a 1-clock pulse is latched
+  PASS  pulse latched in IPR = 0x2
+  PASS  irq_out = 0x1
+  PASS  cleared by IAR = 0x0
+  PASS  irq_out low = 0x0
+[5] edge source held high fires only once
+  PASS  no re-trigger while held high = 0x0
+  PASS  new rising edge latched = 0x2
+[6] new edge in the same cycle as its IAR acknowledge is kept
+  PASS  second edge not lost = 0x1
+  PASS  cleared by next IAR = 0x0
+[7] IAR does not affect level sources
+  PASS  level source still pending = 0x10
+  PASS  irq_out after release = 0x0
+
+PASS = 24  FAIL = 0
+RESULT : PASS
+
+######## periph_subsystem_tb
+=== periph_subsystem_tb ===
+[1] bus timing and unmapped address
+  PASS  APB access = 2 cycles = 0x2
+  PASS  unmapped address -> error = 0x1
+[2] UART: send "OK" through the loopback
+  PASS  UART byte 1 = 0x4f
+  PASS  UART byte 2 = 0x4b
+[3] SPI: 0x3C through MOSI->MISO loopback
+  PASS  SPI RX = 0x3c
+[4] GPIO: pins 0-7 out, wired to pins 8-15
+  PASS  GPIO IN = 0x5555
+[5] TIMER -> INTC -> irq_external
+  PASS  no irq yet = 0x0
+  PASS  irq_external from timer = 0x1
+  PASS  IVR = timer = 0x80000000
+  PASS  irq_external cleared = 0x0
+[6] UART RX -> INTC
+  PASS  IVR = uart = 0x80000001
+  PASS  byte read in ISR = 0x77
+  PASS  irq_external cleared by reading RX = 0x0
+[7] GPIO edge -> INTC
+  PASS  IVR = gpio = 0x80000003
+  PASS  irq_external cleared by GPIO W1C = 0x0
+[8] SPI done -> INTC, and priority timer > spi
+  PASS  IVR = spi = 0x80000002
+  PASS  timer and spi both pending = 0x5
+  PASS  IVR = timer (priority) = 0x80000000
+  PASS  then spi = 0x80000002
+  PASS  all handled = 0x0
+
+PASS = 20  FAIL = 0
+RESULT : PASS
+
+######## spi_apb_tb
+=== spi_apb_tb ===
+[1] reset state
+  PASS  CTRL (div 4, mode 0) = 0x410
+  PASS  STATUS idle = 0x0
+  PASS  CS_N idle high = 0x1
+  PASS  SCLK idle low = 0x0
+[2] all 4 SPI modes, CLK_DIV 2 and 5, 4 bytes each, full duplex
+  mode 0 (CPOL=0 CPHA=0), CLK_DIV=2
+  PASS  master received (MISO) = 0x81
+  PASS  slave received  (MOSI) = 0x24
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0x63
+  PASS  slave received  (MOSI) = 0x9
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0x8d
+  PASS  slave received  (MOSI) = 0xd
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0x12
+  PASS  slave received  (MOSI) = 0x65
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  mode 0 (CPOL=0 CPHA=0), CLK_DIV=5
+  PASS  master received (MISO) = 0xd
+  PASS  slave received  (MOSI) = 0x1
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0x3d
+  PASS  slave received  (MOSI) = 0x76
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0x8c
+  PASS  slave received  (MOSI) = 0xed
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0xc6
+  PASS  slave received  (MOSI) = 0xf9
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  mode 1 (CPOL=0 CPHA=1), CLK_DIV=2
+  PASS  master received (MISO) = 0xaa
+  PASS  slave received  (MOSI) = 0xc5
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0x77
+  PASS  slave received  (MOSI) = 0xe5
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0x8f
+  PASS  slave received  (MOSI) = 0x12
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0xce
+  PASS  slave received  (MOSI) = 0xf2
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  mode 1 (CPOL=0 CPHA=1), CLK_DIV=5
+  PASS  master received (MISO) = 0xc5
+  PASS  slave received  (MOSI) = 0xe8
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0xbd
+  PASS  slave received  (MOSI) = 0x5c
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0x65
+  PASS  slave received  (MOSI) = 0x2d
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  PASS  master received (MISO) = 0xa
+  PASS  slave received  (MOSI) = 0x63
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x0
+  mode 2 (CPOL=1 CPHA=0), CLK_DIV=2
+  PASS  master received (MISO) = 0x20
+  PASS  slave received  (MOSI) = 0x80
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0x9d
+  PASS  slave received  (MOSI) = 0xaa
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0x13
+  PASS  slave received  (MOSI) = 0x96
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0x53
+  PASS  slave received  (MOSI) = 0xd
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  mode 2 (CPOL=1 CPHA=0), CLK_DIV=5
+  PASS  master received (MISO) = 0xd5
+  PASS  slave received  (MOSI) = 0x6b
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0xae
+  PASS  slave received  (MOSI) = 0x2
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0xcf
+  PASS  slave received  (MOSI) = 0x1d
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0xa
+  PASS  slave received  (MOSI) = 0x23
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  mode 3 (CPOL=1 CPHA=1), CLK_DIV=2
+  PASS  master received (MISO) = 0x3c
+  PASS  slave received  (MOSI) = 0xca
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0x8a
+  PASS  slave received  (MOSI) = 0xf2
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0xd8
+  PASS  slave received  (MOSI) = 0x41
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0x89
+  PASS  slave received  (MOSI) = 0x78
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  mode 3 (CPOL=1 CPHA=1), CLK_DIV=5
+  PASS  master received (MISO) = 0xb6
+  PASS  slave received  (MOSI) = 0xeb
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0xae
+  PASS  slave received  (MOSI) = 0xc6
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0x2a
+  PASS  slave received  (MOSI) = 0xbc
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+  PASS  master received (MISO) = 0x71
+  PASS  slave received  (MOSI) = 0xb
+  PASS  SCLK edges per byte = 0x10
+  PASS  SCLK idle level = CPOL = 0x1
+[3] SCLK half period = CLK_DIV clocks
+  PASS  SCLK high time (clocks) = 0x6
+[4] busy flag, PSLVERR on write while busy, done W1C, irq
+  PASS  irq low before transfer = 0x0
+  PASS  busy during transfer = 0x1
+  PASS  CS_N low during transfer = 0x0
+  PASS  PSLVERR for TX write while busy = 0x1
+  PASS  RX not disturbed by rejected write = 0x5c
+  PASS  slave got first byte only = 0xc5
+  PASS  CS_N high after transfer = 0x1
+  PASS  done flag = 0x1
+  PASS  irq on done = 0x1
+  PASS  done cleared (W1C) = 0x0
+  PASS  irq cleared = 0x0
+  PASS  no PSLVERR when idle = 0x0
+[5] manual chip select keeps CS low across 2 bytes
+  PASS  CS_N forced low = 0x0
+  PASS  CS_N still low between bytes = 0x0
+  PASS  CS_N released by software = 0x1
+
+PASS = 148  FAIL = 0
+RESULT : PASS
+
+######## sync_fifo_tb
+=== sync_fifo_tb ===
+PASS = 38  FAIL = 0
+RESULT : PASS
+
+######## timer_adapt_tb
+=== timer_adapt_tb ===
+  PASS  CTRL reset = 0x0
+[1] ADAPT = 0 ignores the SAPMU period
+  PASS  LOAD + 1 clocks = 0xa
+[2] ADAPT = 1: enable loads the SAPMU period
+  PASS  period 19 -> 20 clocks = 0x14
+  PASS  LOAD unchanged = 0x9
+  PASS  one-shot: EN cleared, ADAPT reads back = 0xc
+[3] ADAPT = 1 without a valid period -> LOAD
+  PASS  fallback LOAD + 1 = 0xa
+[4] periodic reload from the SAPMU period
+  PASS  first interval 8 = 0x8
+  PASS  second interval 8 = 0x8
+  PASS  running interval not disturbed = 0x8
+  PASS  new period at the next reload = 0xc
+[5] escalation shortens a long interval
+  PASS  irq (P + 1) clocks after the escalation = 0x14
+[6] escalation never lengthens a shorter interval
+  PASS  still P + 1 = 6 clocks = 0x6
+[7] APB write wins over an escalation in the same cycle
+  PASS  VALUE from the APB write (not 5) = 0x1
+[8] prescaler with ADAPT: P = 4, PRESCALE = 2 -> 15 clocks
+  PASS  (P+1)(PRESCALE+1) = 0xf
+
+PASS = 14  FAIL = 0
+RESULT : PASS
+
+######## timer_apb_tb
+=== timer_apb_tb ===
+[1] reset values
+  PASS  LOAD = 0x0
+  PASS  VALUE = 0x0
+  PASS  CTRL = 0x0
+  PASS  STATUS = 0x0
+  PASS  PRESCALE = 0x0
+[2] writing LOAD also loads VALUE
+  PASS  VALUE after LOAD write = 0x9
+[3] one-shot: LOAD = 9 -> irq exactly 10 clocks after enable
+  PASS  delay in clocks (LOAD+1) = 0xa
+  PASS  one-shot cleared enable = 0x0
+  PASS  VALUE stays 0 = 0x0
+  PASS  STATUS.expired = 0x1
+[4] W1C clears expired and irq
+  PASS  writing 0 does not clear = 0x1
+  PASS  writing 1 clears = 0x0
+  PASS  irq low = 0x0
+[5] periodic: LOAD = 4, PRESCALE = 2 -> period 15 clocks
+  PASS  period 1 (clocks) = 0xf
+  PASS  period 2 (clocks) = 0xf
+  PASS  period 3 (clocks) = 0xf
+  PASS  still enabled (auto-reload) = 0x1
+  PASS  irq held until cleared = 0x1
+[6] VALUE counts down (PRESCALE = 0)
+  PASS  VALUE drop between back-to-back reads (3 clocks) = 0x3
+[7] disable freezes VALUE, LOAD write restarts
+  PASS  VALUE frozen while disabled = 0x3df
+  PASS  VALUE reloaded by LOAD write = 0x4d
+[8] irq_en = 0: expires but no irq
+  PASS  expired = 0x1
+  PASS  no irq when irq_en = 0 = 0x0
+  PASS  irq appears when irq_en set = 0x1
+[9] LOAD = 0 periodic -> expires every clock
+  PASS  period with LOAD 0 = 0x1
+
+PASS = 25  FAIL = 0
+RESULT : PASS
+
+######## uart_apb_tb
+=== uart_apb_tb ===
+[1] reset values
+  PASS  STATUS (tx_empty) = 0x2
+  PASS  CTRL (tx_en|rx_en) = 0x3
+  PASS  BAUD_DIV = 0x10
+  PASS  PREADY (zero wait) = 0x1
+  PASS  tx idles high = 0x1
+[2] transmit 'H','i','!'
+  PASS  frames seen on tx = 0x3
+  PASS  frame 0 = 0x48
+  PASS  frame 1 = 0x69
+  PASS  frame 2 = 0x21
+  PASS  start/stop bit errors = 0x0
+[3] bit time = BAUD_DIV clocks (send 0x55 = 0101...)
+  PASS  start bit length (clocks) = 0x10
+[4] TX FIFO: 9 writes with TX disabled -> 8 stored, full
+  PASS  tx_full = 0x1
+  PASS  bytes sent (9th dropped) = 0x8
+  PASS  first queued byte = 0xa0
+  PASS  last queued byte = 0xa7
+[5] receive 0x5A
+  PASS  rx_valid = 0x1
+  PASS  RX_DATA = 0x5a
+  PASS  rx_valid cleared by read = 0x0
+[6] RX FIFO order + overrun (9 bytes, no reads)
+  PASS  rx_full = 0x1
+  PASS  rx_overrun = 0x1
+  PASS  RX FIFO data in order = 0x30
+  PASS  RX FIFO data in order = 0x31
+  PASS  RX FIFO data in order = 0x32
+  PASS  RX FIFO data in order = 0x33
+  PASS  RX FIFO data in order = 0x34
+  PASS  RX FIFO data in order = 0x35
+  PASS  RX FIFO data in order = 0x36
+  PASS  RX FIFO data in order = 0x37
+  PASS  overrun cleared (W1C) = 0x0
+[7] framing error (stop bit = 0)
+  PASS  frame_error flag = 0x1
+  PASS  bad byte discarded = 0x0
+  PASS  frame_error cleared (W1C) = 0x0
+[8] glitch rejection (3-clock low pulse)
+  PASS  no byte from glitch = 0x0
+  PASS  no frame error from glitch = 0x0
+[9] baud tolerance: sender 3% fast and 3% slow
+  PASS  byte at -3% baud = 0x96
+  PASS  byte at +3% baud = 0x69
+[10] loopback tx -> rx, 8 bytes
+  PASS  loopback byte = 0xf0
+  PASS  loopback byte = 0xd5
+  PASS  loopback byte = 0xba
+  PASS  loopback byte = 0x9f
+  PASS  loopback byte = 0x64
+  PASS  loopback byte = 0x49
+  PASS  loopback byte = 0x2e
+  PASS  loopback byte = 0xf3
+[11] change baud rate to 40 clocks/bit
+  PASS  TX at new baud = 0xb7
+  PASS  RX at new baud = 0x4e
+[12] interrupts
+  PASS  irq low with irq enables off = 0x0
+  PASS  RX irq: no data yet = 0x0
+  PASS  RX irq when data arrives = 0x1
+  PASS  RX irq drops after reading = 0x0
+  PASS  TX irq while TX idle/empty = 0x1
+  PASS  TX irq low while sending = 0x0
+  PASS  TX irq back after sending = 0x1
+
+PASS = 53  FAIL = 0
+RESULT : PASS
+
+######## soc_top_tb (attack_demo)
+==========================================================
+ SECURE RISC-V RV32I SoC - CPU + shadow stack + APB peripherals
+ program : C:/rvb/new_reg/attack_demo.mem
+==========================================================
+---------------------- UART console ----------------------
+=== Secure RISC-V SoC: hardware return-address protection ===
+victim() copies 16 bytes into a 12-byte buffer; the extra
+word overwrites its saved return address with 0x00000828
+
+[1] Protection OFF (behaves like a normal RISC-V core)
+    !!! attacker code is running (LEDs hijacked) !!!
+    -> attack SUCCEEDED, control flow hijacked
+
+[2] Protection ON (hardware shadow stack)
+    SECURITY FAULT (mcause 24): return to 0x00000828 blocked
+    expected return address    : 0x00000458
+    -> attack BLOCKED, program recovered at the real return address
+
+[3] Cost of protection (recursive sum, 10 nested calls)
+    cycles with protection    : 115
+    cycles without protection : 115
+    -> zero cycle overhead
+
+Security faults detected: 1
+PASS
+----------------------------------------------------------
+ cycles            : 119010
+ instructions      : 91276
+ interrupts taken  : 0
+ LED toggles       : 2
+ UART chars        : 739
+ bus errors        : 0
+ security faults   : 1
+==========================================================
+ RESULT : PASS
+==========================================================
+
+######## soc_top_tb (soc_demo)
+==========================================================
+ SECURE RISC-V RV32I SoC - CPU + shadow stack + APB peripherals
+ program : C:/rvb/new_reg/soc_demo.mem
+==========================================================
+---------------------- UART console ----------------------
+=== RISC-V RV32I SoC demo ===
+SPI loopback 0xA5: OK
+tick 1 (LEDs toggled)
+tick 2 (LEDs toggled)
+tick 3 (LEDs toggled)
+tick 4 (LEDs toggled)
+KEY? got 'Z'
+All peripherals OK
+PASS
+----------------------------------------------------------
+ cycles            : 40806
+ instructions      : 36193
+ interrupts taken  : 5
+ LED toggles       : 4
+ UART chars        : 177
+ bus errors        : 0
+ security faults   : 0
+==========================================================
+ RESULT : PASS
+==========================================================
+
+######## soc_top_tb (hello_uart)
+==========================================================
+ SECURE RISC-V RV32I SoC - CPU + shadow stack + APB peripherals
+ program : C:/rvb/new_reg/hello_uart.mem
+==========================================================
+---------------------- UART console ----------------------
+Hello from the RISC-V SoC!
+Counting: 1 2 3 4 5 
+7 x 6 = 42
+PASS
+----------------------------------------------------------
+ cycles            : 10315
+ instructions      : 8277
+ interrupts taken  : 0
+ LED toggles       : 0
+ UART chars        : 64
+ bus errors        : 0
+ security faults   : 0
+==========================================================
+ RESULT : PASS
+==========================================================
+
+######## soc_top_tb (blink_gpio)
+==========================================================
+ SECURE RISC-V RV32I SoC - CPU + shadow stack + APB peripherals
+ program : C:/rvb/new_reg/blink_gpio.mem
+==========================================================
+---------------------- UART console ----------------------
+Blink: LEDs on GPIO[3:0]
+LEDs toggled 8 times
+PASS
+----------------------------------------------------------
+ cycles            : 9673
+ instructions      : 7917
+ interrupts taken  : 0
+ LED toggles       : 8
+ UART chars        : 60
+ bus errors        : 0
+ security faults   : 0
+==========================================================
+ RESULT : PASS
+==========================================================
+
+######## soc_top_tb (timer_isr)
+==========================================================
+ SECURE RISC-V RV32I SoC - CPU + shadow stack + APB peripherals
+ program : C:/rvb/new_reg/timer_isr.mem
+==========================================================
+---------------------- UART console ----------------------
+Timer ISR test: timer every 500 clocks
+Timer interrupts: 5
+PASS
+----------------------------------------------------------
+ cycles            : 11454
+ instructions      : 9728
+ interrupts taken  : 5
+ LED toggles       : 0
+ UART chars        : 64
+ bus errors        : 0
+ security faults   : 0
+==========================================================
+ RESULT : PASS
+==========================================================
+
+######## sapmu_soc_tb
+==========================================================
+ SAPMU SoC integration test (sapmu_soc.s)
+==========================================================
+A NORMAL ok
+B WARNING ok
+KEY?
+C UART ok
+STP?
+D ESTOP ok
+E NORMAL ok
+cyc N/W/C 00002018 00001CAD 00000029
+PASS
+
+----------------------------------------------------------
+ timer intervals : 4 NORMAL (1000), 28 WARNING/CRITICAL (250), 2 escalated, 0 wrong
+ e-stop          : pin -> CRITICAL 5 cycles, pin -> relay open 19 cycles (mode before: 1)
+ irq latency     : mode 0  n=6  avg=2.0  max=3 cycles
+ irq latency     : mode 1  n=31  avg=1.0  max=1 cycles
+ SAPMU counters  : N 14776  W 7341  C 41  transitions 4
+ power counters  : sleep 7845  wake 26  gated 17527  of 22205 cycles
+METRIC estop_to_critical_cycles 5
+METRIC estop_to_relay_cycles 19
+METRIC irq_latency_mode0_avg_x10 20
+METRIC irq_latency_mode0_max 3
+METRIC irq_latency_mode1_avg_x10 10
+METRIC irq_latency_mode1_max 1
+METRIC sleep_cycles 7845
+METRIC wake_count 26
+METRIC gated_cycles 17527
+METRIC total_cycles 22205
+==========================================================
+ RESULT : PASS
+==========================================================
+
+######## app_bms_sapmu_tb
+[     25.2 us] NODE> $BOOT,bms*EE80   <CRC OK>
+[   150.0 us] ... bms=0 sec=-1 nak=0 ecc=0
+[    169.7 us] NODE> $BMS,0,S,5000,3700,3700,0,0,250,0,0*1834   <CRC OK>
+[    195.4 us] NODE> $PMU,0,0,0*BC65   <CRC OK>
+[   300.0 us] ... bms=1 sec=-1 nak=0 ecc=0
+[    383.3 us] NODE> $BMS,1,S,5000,3700,3700,0,0,258,0,0*89D4   <CRC OK>
+[    383.3 us] GATEWAY> S
+[    409.1 us] NODE> $PMU,1,0,0*7C58   <CRC OK>
+[    449.4 us] NODE> $STAT,S,5000,0*8ED6   <CRC OK>
+[   450.0 us] ... bms=2 sec=-1 nak=0 ecc=0
+[   600.0 us] ... bms=2 sec=-1 nak=0 ecc=0
+[    650.3 us] NODE> $BMS,2,A,5003,3700,3700,0,500,266,0,0*774B   <CRC OK>
+[    650.3 us] GATEWAY> W5000
+[    677.8 us] NODE> $PMU,2,0,0*7C1C   <CRC OK>
+[   750.0 us] ... bms=3 sec=-1 nak=0 ecc=0
+[   900.0 us] ... bms=3 sec=-1 nak=0 ecc=0
+[    905.0 us] NODE> $BMS,3,A,4963,3590,3650,60,-5000,274,127,0*7BB5   <CRC OK>
+[    905.0 us] GATEWAY> E
+[    930.8 us] NODE> $PMU,3,0,0*BC21   <CRC OK>
+[    950.1 us] NODE> $ECC,1*8BD0   <CRC OK>
+[  1050.0 us] ... bms=4 sec=-1 nak=0 ecc=1
+[   1170.9 us] NODE> $BMS,4,A,4923,3540,3600,60,-5000,282,127,0*2301   <CRC OK>
+[   1196.7 us] NODE> $PMU,4,0,0*7C94   <CRC OK>
+[  1200.0 us] ... bms=5 sec=-1 nak=0 ecc=1
+[  1350.0 us] ... bms=5 sec=-1 nak=0 ecc=1
+[   1420.0 us] NODE> $BMS,5,A,4883,3490,3550,60,-5000,290,127,0*6B51   <CRC OK>
+[   1420.0 us] GATEWAY> DAAAAAAAAAAAAAAAAAAAA
+[   1451.7 us] NODE> $PMU,5,0,0*BCA9   <CRC OK>
+[   1479.2 us] NODE> $SEC,1*C099   <CRC OK>
+[  1500.0 us] ... bms=6 sec=1 nak=0 ecc=1
+[   1533.9 us] NODE> SECURITY: attack blocked, running
+[   1553.2 us] NODE> $SEC,2*C1D9   <CRC OK>
+[   1608.0 us] NODE> SECURITY: attack blocked, running
+[  1650.0 us] ... bms=6 sec=2 nak=0 ecc=1
+[   1788.0 us] NODE> $BMS,6,A,4843,3440,3500,60,-5000,298,127,0*B7BD   <CRC OK>
+[   1788.0 us] GATEWAY> U
+[  1800.0 us] ... bms=7 sec=2 nak=0 ecc=1
+[   1813.7 us] NODE> $PMU,6,0,0*BCED   <CRC OK>
+[   1837.9 us] NODE> $UNC,26,2*9AC7   <CRC OK>
+[  1950.0 us] ... bms=7 sec=2 nak=0 ecc=1
+[   2046.5 us] NODE> $BMS,7,A,4874,3850,3940,90,4000,306,8,0*D53C   <CRC OK>
+[   2046.5 us] GATEWAY> R
+[   2072.2 us] NODE> $PMU,7,0,0*7CD0   <CRC OK>
+[   2091.5 us] NODE> $OVF,1*875C   <CRC OK>
+[  2100.0 us] ... bms=8 sec=2 nak=0 ecc=1
+[  2250.0 us] ... bms=8 sec=2 nak=0 ecc=1
+[   2305.8 us] NODE> $BMS,8,A,4905,4000,4180,180,4000,314,8,0*0D97   <CRC OK>
+[   2331.5 us] NODE> $PMU,8,0,0*7D84   <CRC OK>
+[  2400.0 us] ... bms=9 sec=2 nak=0 ecc=1
+[   2548.4 us] NODE> $BMS,9,A,4936,4150,4420,270,4000,322,8,0*FC56   <CRC OK>
+[  2550.0 us] ... bms=10 sec=2 nak=0 ecc=1
+[   2574.2 us] NODE> $PMU,9,0,0*BDB9   <CRC OK>
+[  2700.0 us] ... bms=10 sec=2 nak=0 ecc=1
+[   2796.7 us] NODE> $BMS,10,A,4967,4300,4660,360,4000,330,8,0*041E   <CRC OK>
+[   2825.8 us] NODE> $PMU,10,0,0*BA62   <CRC OK>
+[  2850.0 us] ... bms=11 sec=2 nak=0 ecc=1
+[  3000.0 us] ... bms=11 sec=2 nak=0 ecc=1
+[   3027.5 us] NODE> $BMS,11,S,4967,4180,4250,70,0,338,8,0*6306   <CRC OK>
+[   3056.6 us] NODE> $PMU,11,0,0*7A5F   <CRC OK>
+[  3150.0 us] ... bms=12 sec=2 nak=0 ecc=1
+[   3258.3 us] NODE> $BMS,12,S,4967,4180,4230,50,0,346,8,0*D1A1   <CRC OK>
+[   3287.4 us] NODE> $PMU,12,0,0*7A1B   <CRC OK>
+[  3300.0 us] ... bms=13 sec=2 nak=0 ecc=1
+[  3450.0 us] ... bms=13 sec=2 nak=0 ecc=1
+[   3483.3 us] NODE> $BMS,13,S,4967,4100,4100,0,0,354,0,0*1CC1   <CRC OK>
+[   3512.3 us] NODE> $PMU,13,0,0*BA26   <CRC OK>
+[   3581.8 us] NODE> $SUM,14,70*B119   <CRC OK>
+[  3600.0 us] ... bms=14 sec=2 nak=0 ecc=1
+[   3635.8 us] NODE> $PMS,10,332,1,16*55B1   <CRC OK>
+[   3643.8 us] NODE> DONE
+[  3750.0 us] ... bms=14 sec=2 nak=0 ecc=1
+
+==========================================================================
+ APPLICATION 2: EV battery management system (8 cells)
+==========================================================================
+   st  S   soc  vmin  vmax  imbl   curr  tmp   bal   flg
+    0 S  5000  3700  3700      0      0 250  0x000 0x000
+  1   S  5000  3700  3700      0      0 258  0x000 0x000
+  2   A  5003  3700  3700      0 500    266  0x000 0x000
+  3   A  4963  3590  3650  60    -5000  274  0x7f  0x000
+  4   A  4923  3540  3600  60    -5000  282  0x7f  0x000
+  5   A  4883  3490  3550  60    -5000  290  0x7f  0x000
+  6   A  4843  3440  3500  60    -5000  298  0x7f  0x000
+  7   A  4874  3850  3940  90    4000   306  0x8   0x000
+  8   A  4905  4000  4180  180   4000   314  0x8   0x000
+  9   A  4936  4150  4420  270   4000   322  0x8   0x000
+  10  A  4967  4300  4660  360   4000   330  0x8   0x000
+  11  S  4967  4180  4250  70         0 338  0x8   0x000
+  12  S  4967  4180  4230  50         0 346  0x8   0x000
+  13  S  4967  4100  4100      0      0 354  0x000 0x000
+--------------------------------------------------------------------------
+  MISMATCH step=9 flags: got 0 expected 1
+  MISMATCH step=10 state: got A expected F
+  MISMATCH step=10 flags: got 0 expected 17
+  MISMATCH step=11 state: got S expected F
+  MISMATCH step=11 flags: got 0 expected 17
+  MISMATCH step=12 state: got S expected F
+  MISMATCH step=12 flags: got 0 expected 17
+  MISMATCH step=13 state: got S expected F
+  MISMATCH step=13 flags: got 0 expected 16
+  contactor opened   : NO
+  fault -> contactor : NOT opened in time (opened 0, round 10 start 2602565000, frame 2796735000)
+  round 10 start -> contactor open : 18446744073706949051 ns, contactor open -> fault frame : 2796735 ns
+METRIC bms_round_to_contactor_ns 18446744073706949051
+  boot / status / sum: ok / ok / ok
+  limit change       : NOT rejected (locked over-voltage limit protected)
+  ECC self-test      : ok ($ECC) (corrections = 1)
+  attack blocked     : YES ($SEC) (sec faults = 2)
+  CRC on all frames  : 37 checked, 0 bad
+  ---- SAPMU ----
+  MISMATCH step=9 PMU mode: got 0 expected 1
+  MISMATCH step=10 PMU mode: got 0 expected 2
+  MISMATCH step=11 PMU mode: got 0 expected 2
+  MISMATCH step=12 PMU mode: got 0 expected 2
+  MISMATCH step=13 PMU mode: got 0 expected 2
+  MISMATCH interval 9: 4000 clocks, expected 1000
+  MISMATCH interval 10: 4000 clocks, expected 1000
+  MISMATCH interval 11: 4000 clocks, expected 1000
+  MISMATCH interval 12: 4000 clocks, expected 1000
+  MISMATCH interval 13: 4000 clocks, expected 1000
+  sampling intervals : 14 measured, 1 escalated, 5 wrong
+  uncorrectable ECC  : $UNC (mcause 26, SAPMU mode 2)
+  strict overflow    : $OVF (traps 1)
+  $PMS               : transitions 10 (>= 2 expected), kcycles N/W/C = 332/1/16
+METRIC bms_sleep_kcycles 70
+METRIC bms_end_ns 3750001
+METRIC bms_kcyc_normal 332
+METRIC bms_kcyc_warning 1
+METRIC bms_kcyc_critical 16
+METRIC bms_transitions 10
+==========================================================================
+ RESULT : FAIL  (17 errors)
+
+######## app_bms_tb
+[     24.8 us] NODE> $BOOT,bms*EE80   <CRC OK>
+[    105.7 us] NODE> $BMS,0,S,5000,3700,3700,0,0,250,0,0*1834   <CRC OK>
+[   150.0 us] ... bms=1 sec=-1 nak=0 ecc=0
+[    228.1 us] NODE> $BMS,1,S,5000,3700,3700,0,0,258,0,0*89D4   <CRC OK>
+[    228.1 us] GATEWAY> S
+[   300.0 us] ... bms=2 sec=-1 nak=0 ecc=0
+[    331.7 us] NODE> $BMS,2,A,5003,3700,3700,0,500,266,0,0*774B   <CRC OK>
+[    331.7 us] GATEWAY> W5000
+[    363.9 us] NODE> $STAT,A,5003,0*5BA6   <CRC OK>
+[   450.0 us] ... bms=3 sec=-1 nak=0 ecc=0
+[    503.2 us] NODE> $BMS,3,A,4963,3590,3650,60,-5000,274,127,0*7BB5   <CRC OK>
+[    503.2 us] GATEWAY> E
+[    530.5 us] NODE> $NAK,locked*721F   <CRC OK>
+[   600.0 us] ... bms=4 sec=-1 nak=1 ecc=0
+[    670.4 us] NODE> $BMS,4,A,4923,3540,3600,60,-5000,282,127,0*2301   <CRC OK>
+[    689.8 us] NODE> $ECC,1*8BD0   <CRC OK>
+[   750.0 us] ... bms=5 sec=-1 nak=1 ecc=1
+[    828.9 us] NODE> $BMS,5,A,4883,3490,3550,60,-5000,290,127,0*6B51   <CRC OK>
+[    828.9 us] GATEWAY> DAAAAAAAAAAAAAAAAAAAA
+[   900.0 us] ... bms=6 sec=-1 nak=1 ecc=1
+[    951.9 us] NODE> $BMS,6,A,4843,3440,3500,60,-5000,298,127,0*B7BD   <CRC OK>
+[    971.2 us] NODE> $SEC,1*C099   <CRC OK>
+[   1025.9 us] NODE> SECURITY: attack blocked, running
+[   1045.3 us] NODE> $SEC,2*C1D9   <CRC OK>
+[  1050.0 us] ... bms=7 sec=2 nak=1 ecc=1
+[   1100.0 us] NODE> SECURITY: attack blocked, running
+[  1200.0 us] ... bms=7 sec=2 nak=1 ecc=1
+[   1233.0 us] NODE> $BMS,7,A,4874,3850,3940,90,4000,306,8,0*D53C   <CRC OK>
+[  1350.0 us] ... bms=8 sec=2 nak=1 ecc=1
+[   1369.9 us] NODE> $BMS,8,A,4905,4000,4180,180,4000,314,8,0*0D97   <CRC OK>
+[  1500.0 us] ... bms=9 sec=2 nak=1 ecc=1
+[   1507.0 us] NODE> $BMS,9,A,4936,4150,4420,270,4000,322,8,1*3C97   <CRC OK>
+[   1648.5 us] NODE> $BMS,10,F,4967,4300,4660,360,4000,330,8,17*4DC5   <CRC OK>
+[  1650.0 us] ... bms=11 sec=2 nak=1 ecc=1
+[   1779.6 us] NODE> $BMS,11,F,4967,4180,4250,70,0,338,8,17*14B9   <CRC OK>
+[  1800.0 us] ... bms=12 sec=2 nak=1 ecc=1
+[   1910.6 us] NODE> $BMS,12,F,4967,4180,4230,50,0,346,8,17*AE4A   <CRC OK>
+[  1950.0 us] ... bms=13 sec=2 nak=1 ecc=1
+[   2038.8 us] NODE> $BMS,13,F,4967,4100,4100,0,0,354,0,16*0C9C   <CRC OK>
+[   2093.2 us] NODE> $SUM,14,49*47D9   <CRC OK>
+[  2100.0 us] ... bms=14 sec=2 nak=1 ecc=1
+[   2101.3 us] NODE> DONE
+[  2250.0 us] ... bms=14 sec=2 nak=1 ecc=1
+
+==========================================================================
+ APPLICATION 2: EV battery management system (8 cells)
+==========================================================================
+   st  S   soc  vmin  vmax  imbl   curr  tmp   bal   flg
+    0 S  5000  3700  3700      0      0 250  0x000 0x000
+  1   S  5000  3700  3700      0      0 258  0x000 0x000
+  2   A  5003  3700  3700      0 500    266  0x000 0x000
+  3   A  4963  3590  3650  60    -5000  274  0x7f  0x000
+  4   A  4923  3540  3600  60    -5000  282  0x7f  0x000
+  5   A  4883  3490  3550  60    -5000  290  0x7f  0x000
+  6   A  4843  3440  3500  60    -5000  298  0x7f  0x000
+  7   A  4874  3850  3940  90    4000   306  0x8   0x000
+  8   A  4905  4000  4180  180   4000   314  0x8   0x000
+  9   A  4936  4150  4420  270   4000   322  0x8   0x1  
+  10  F  4967  4300  4660  360   4000   330  0x8   0x11 
+  11  F  4967  4180  4250  70         0 338  0x8   0x11 
+  12  F  4967  4180  4230  50         0 346  0x8   0x11 
+  13  F  4967  4100  4100      0      0 354  0x000 0x10 
+--------------------------------------------------------------------------
+  contactor opened   : YES
+  fault -> contactor : opened in round 10 before the fault telemetry was sent (safe)
+  round 10 start -> contactor open : 19790 ns, contactor open -> fault frame : 94820 ns
+METRIC bms_round_to_contactor_ns 19790
+  boot / status / sum: ok / ok / ok
+  limit change       : rejected ($NAK) (locked over-voltage limit protected)
+  ECC self-test      : ok ($ECC) (corrections = 1)
+  attack blocked     : YES ($SEC) (sec faults = 2)
+  CRC on all frames  : 21 checked, 0 bad
+==========================================================================
+ RESULT : PASS
+
+######## app_motor_sapmu_tb
+[     22.0 us] NODE> $BOOT,1*E7D0   <CRC OK>
+[   100.0 us] ... vib=0 lines=1 sec=-1 estop=0
+[    197.0 us] NODE> $VIB,0,N,212,300,141,650,0,0*44CB   <CRC OK>
+[   200.0 us] ... vib=1 lines=2 sec=-1 estop=0
+[    222.7 us] NODE> $PMU,0,0,0*BC65   <CRC OK>
+[   300.0 us] ... vib=1 lines=3 sec=-1 estop=0
+[   400.0 us] ... vib=1 lines=3 sec=-1 estop=0
+[    491.1 us] NODE> $VIB,1,N,212,300,141,652,2,0*D8DE   <CRC OK>
+[   500.0 us] ... vib=2 lines=4 sec=-1 estop=0
+[    516.8 us] NODE> $PMU,1,0,0*7C58   <CRC OK>
+[   600.0 us] ... vib=2 lines=5 sec=-1 estop=0
+[   700.0 us] ... vib=2 lines=5 sec=-1 estop=0
+[    791.2 us] NODE> $VIB,2,N,380,1800,473,655,3,1*9749   <CRC OK>
+[    791.2 us] GATEWAY> S
+[   800.0 us] ... vib=3 lines=6 sec=-1 estop=0
+[    817.0 us] NODE> $PMU,2,0,0*7C1C   <CRC OK>
+[    841.1 us] NODE> $STAT,0,0*713A   <CRC OK>
+[   900.0 us] ... vib=3 lines=8 sec=-1 estop=0
+[  1000.0 us] ... vib=3 lines=8 sec=-1 estop=0
+[  1100.0 us] ... vib=3 lines=8 sec=-1 estop=0
+[   1107.1 us] NODE> $VIB,3,N,212,300,141,657,2,0*A18B   <CRC OK>
+[   1132.9 us] NODE> $PMU,3,0,0*BC21   <CRC OK>
+[  1200.0 us] ... vib=4 lines=10 sec=-1 estop=0
+[  1300.0 us] ... vib=4 lines=10 sec=-1 estop=0
+[  1400.0 us] ... vib=4 lines=10 sec=-1 estop=0
+[   1401.2 us] NODE> $VIB,4,N,459,650,141,660,3,0*0977   <CRC OK>
+[   1427.0 us] NODE> $PMU,4,0,0*7C94   <CRC OK>
+[   1449.5 us] NODE> $ESTOP,4*B939   <CRC OK>
+[  1500.0 us] ... vib=5 lines=13 sec=-1 estop=1
+[  1600.0 us] ... vib=5 lines=13 sec=-1 estop=1
+[  1700.0 us] ... vib=5 lines=13 sec=-1 estop=1
+[   1715.4 us] NODE> $VIB,5,N,459,650,141,662,2,0*9592   <CRC OK>
+[   1741.1 us] NODE> $PMU,5,0,0*BCA9   <CRC OK>
+[  1800.0 us] ... vib=6 lines=15 sec=-1 estop=1
+[  1900.0 us] ... vib=6 lines=15 sec=-1 estop=1
+[   1967.5 us] NODE> $VIB,6,W,459,650,141,665,3,0*78A9   <CRC OK>
+[   1993.2 us] NODE> $PMU,6,1,0*7CBC   <CRC OK>
+[  2000.0 us] ... vib=7 lines=17 sec=-1 estop=1
+[  2100.0 us] ... vib=7 lines=17 sec=-1 estop=1
+[   2152.9 us] NODE> $VIB,7,W,777,1100,141,668,3,0*C3E4   <CRC OK>
+[   2152.9 us] GATEWAY> DAAAAAAAAAAAAAAAAAAAA
+[   2178.7 us] NODE> $PMU,7,1,0*BC81   <CRC OK>
+[  2200.0 us] ... vib=8 lines=19 sec=-1 estop=1
+[  2300.0 us] ... vib=8 lines=19 sec=-1 estop=1
+[   2340.2 us] NODE> $VIB,8,W,777,1100,141,728,60,2*7C0F   <CRC OK>
+[   2365.9 us] NODE> $PMU,8,1,0*BDD5   <CRC OK>
+[   2385.2 us] NODE> $SEC,1*C099   <CRC OK>
+[  2400.0 us] ... vib=9 lines=22 sec=1 estop=1
+[   2440.0 us] NODE> SECURITY: attack blocked, running
+[   2462.5 us] NODE> $DIAG,ok*3094   <CRC OK>
+[   2481.8 us] NODE> $SEC,2*C1D9   <CRC OK>
+[  2500.0 us] ... vib=9 lines=25 sec=2 estop=1
+[   2536.6 us] NODE> SECURITY: attack blocked, running
+[  2600.0 us] ... vib=9 lines=26 sec=2 estop=1
+[   2696.3 us] NODE> $VIB,9,C,777,1100,141,731,3,0*FC50   <CRC OK>
+[  2700.0 us] ... vib=10 lines=27 sec=2 estop=1
+[   2722.1 us] NODE> $PMU,9,2,0*7D18   <CRC OK>
+[  2800.0 us] ... vib=10 lines=28 sec=2 estop=1
+[   2881.7 us] NODE> $VIB,10,C,212,300,141,733,2,0*2A21   <CRC OK>
+[  2900.0 us] ... vib=11 lines=29 sec=2 estop=1
+[   2909.0 us] NODE> $PMU,10,2,0*7AC3   <CRC OK>
+[  3000.0 us] ... vib=11 lines=30 sec=2 estop=1
+[   3071.6 us] NODE> $VIB,11,C,367,1700,463,735,2,1*9B60   <CRC OK>
+[   3099.0 us] NODE> $PMU,11,2,0*BAFE   <CRC OK>
+[  3100.0 us] ... vib=12 lines=32 sec=2 estop=1
+[  3200.0 us] ... vib=12 lines=32 sec=2 estop=1
+[   3258.6 us] NODE> $VIB,12,C,212,300,141,737,2,0*9349   <CRC OK>
+[   3286.0 us] NODE> $PMU,12,2,0*BABA   <CRC OK>
+[  3300.0 us] ... vib=13 lines=34 sec=2 estop=1
+[  3400.0 us] ... vib=13 lines=34 sec=2 estop=1
+[   3445.6 us] NODE> $VIB,13,C,212,300,141,738,1,0*0E20   <CRC OK>
+[   3473.0 us] NODE> $PMU,13,2,0*7A87   <CRC OK>
+[  3500.0 us] ... vib=14 lines=36 sec=2 estop=1
+[  3600.0 us] ... vib=14 lines=36 sec=2 estop=1
+[   3632.6 us] NODE> $VIB,14,W,212,300,141,739,1,0*CD2C   <CRC OK>
+[   3660.0 us] NODE> $PMU,14,1,0*BAC2   <CRC OK>
+[  3700.0 us] ... vib=15 lines=38 sec=2 estop=1
+[  3800.0 us] ... vib=15 lines=38 sec=2 estop=1
+[   3819.6 us] NODE> $VIB,15,W,212,300,141,740,1,0*E73C   <CRC OK>
+[   3847.0 us] NODE> $PMU,15,1,0*7AFF   <CRC OK>
+[  3900.0 us] ... vib=16 lines=40 sec=2 estop=1
+[   3904.2 us] NODE> $SUM,16,74*CA19   <CRC OK>
+[   3941.2 us] NODE> $PMS,9,182,89,109*CEE2   <CRC OK>
+[   3949.3 us] NODE> DONE
+[  4000.0 us] ... vib=16 lines=43 sec=2 estop=1
+
+==========================================================================
+ APPLICATION 1: predictive-maintenance motor node
+==========================================================================
+   per  state   rms   peak  crest   temp   rate  flags
+     0      0 212   300    141    650         0      0  seq=0
+  1         0 212   300    141    652    2           0  seq=1
+  2         0 380   1800   473    655    3      1       seq=2
+  3         0 212   300    141    657    2           0  seq=3
+  4         0 459   650    141    660    3           0  seq=4
+  5         0 459   650    141    662    2           0  seq=5
+  6    1      459   650    141    665    3           0  seq=6
+  7    1      777   1100   141    668    3           0  seq=7
+  8    1      777   1100   141    728    60     2       seq=8
+  9    2      777   1100   141    731    3           0  seq=9
+  10   2      212   300    141    733    2           0  seq=10
+  11   2      367   1700   463    735    2      1       seq=11
+  12   2      212   300    141    737    2           0  seq=12
+  13   2      212   300    141    738    1           0  seq=13
+  14   1      212   300    141    739    1           0  seq=14
+  15   1      212   300    141    740    1           0  seq=15
+--------------------------------------------------------------------------
+  boot frame        : received
+  status reply       : received
+  emergency stop     : received ($ESTOP)
+  attack blocked     : YES ($SEC) (sec faults = 2)
+  summary            : received
+  CRC on all frames  : 40 checked, 0 bad
+  ---- SAPMU ----
+  PMU frames         : 16, 0 with the ESTOP flag
+  sampling intervals : 16 measured, 0 escalated, 0 wrong
+  $PMS               : transitions 9 (>= 5 expected), kcycles N/W/C = 182/89/109
+  slept (kcycles)    : 74
+METRIC motor_sleep_kcycles 74
+METRIC motor_end_ns 4000001
+METRIC motor_kcyc_normal 182
+METRIC motor_kcyc_warning 89
+METRIC motor_kcyc_critical 109
+METRIC motor_transitions 9
+==========================================================================
+ RESULT : PASS
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:08 . Memory (MB): peak = 218.652 ; gain = 0.000
+
+######## app_motor_tb
+[     22.0 us] NODE> $BOOT,1*E7D0   <CRC OK>
+[   100.0 us] ... vib=0 lines=1 sec=-1 estop=0
+[    133.0 us] NODE> $VIB,0,N,212,300,141,650,0,0*44CB   <CRC OK>
+[    155.5 us] NODE> $ESTOP,0*7A38   <CRC OK>
+[   200.0 us] ... vib=1 lines=3 sec=-1 estop=1
+[   300.0 us] ... vib=1 lines=3 sec=-1 estop=1
+[    357.0 us] NODE> $VIB,1,N,212,300,141,652,2,0*D8DE   <CRC OK>
+[   400.0 us] ... vib=2 lines=4 sec=-1 estop=1
+[   500.0 us] ... vib=2 lines=4 sec=-1 estop=1
+[    562.6 us] NODE> $VIB,2,N,380,1800,473,655,3,1*9749   <CRC OK>
+[    562.6 us] GATEWAY> S
+[   600.0 us] ... vib=3 lines=5 sec=-1 estop=1
+[    690.5 us] NODE> $VIB,3,N,212,300,141,657,2,0*A18B   <CRC OK>
+[   700.0 us] ... vib=4 lines=6 sec=-1 estop=1
+[    714.7 us] NODE> $STAT,0,0*713A   <CRC OK>
+[   800.0 us] ... vib=4 lines=7 sec=-1 estop=1
+[   900.0 us] ... vib=4 lines=7 sec=-1 estop=1
+[    916.2 us] NODE> $VIB,4,N,459,650,141,660,3,0*0977   <CRC OK>
+[  1000.0 us] ... vib=5 lines=8 sec=-1 estop=1
+[   1042.2 us] NODE> $VIB,5,N,459,650,141,662,2,0*9592   <CRC OK>
+[   1064.7 us] NODE> $ESTOP,5*79F8   <CRC OK>
+[  1100.0 us] ... vib=6 lines=10 sec=-1 estop=1
+[  1200.0 us] ... vib=6 lines=10 sec=-1 estop=1
+[   1266.3 us] NODE> $VIB,6,W,459,650,141,665,3,0*78A9   <CRC OK>
+[  1300.0 us] ... vib=7 lines=11 sec=-1 estop=1
+[  1400.0 us] ... vib=7 lines=11 sec=-1 estop=1
+[   1427.0 us] NODE> $VIB,7,W,777,1100,141,668,3,0*C3E4   <CRC OK>
+[   1427.0 us] GATEWAY> DAAAAAAAAAAAAAAAAAAAA
+[  1500.0 us] ... vib=8 lines=12 sec=-1 estop=1
+[   1566.7 us] NODE> $VIB,8,W,777,1100,141,728,60,2*7C0F   <CRC OK>
+[   1586.0 us] NODE> $SEC,1*C099   <CRC OK>
+[  1600.0 us] ... vib=9 lines=14 sec=1 estop=1
+[   1640.8 us] NODE> SECURITY: attack blocked, running
+[   1663.3 us] NODE> $DIAG,ok*3094   <CRC OK>
+[   1682.6 us] NODE> $SEC,2*C1D9   <CRC OK>
+[  1700.0 us] ... vib=9 lines=17 sec=2 estop=1
+[   1737.4 us] NODE> SECURITY: attack blocked, running
+[  1800.0 us] ... vib=9 lines=18 sec=2 estop=1
+[   1897.1 us] NODE> $VIB,9,C,777,1100,141,731,3,0*FC50   <CRC OK>
+[  1900.0 us] ... vib=10 lines=19 sec=2 estop=1
+[  2000.0 us] ... vib=10 lines=19 sec=2 estop=1
+[   2027.7 us] NODE> $VIB,10,C,212,300,141,733,2,0*2A21   <CRC OK>
+[  2100.0 us] ... vib=11 lines=20 sec=2 estop=1
+[   2161.3 us] NODE> $VIB,11,C,367,1700,463,735,2,1*9B60   <CRC OK>
+[  2200.0 us] ... vib=12 lines=21 sec=2 estop=1
+[   2291.9 us] NODE> $VIB,12,C,212,300,141,737,2,0*9349   <CRC OK>
+[  2300.0 us] ... vib=13 lines=22 sec=2 estop=1
+[  2400.0 us] ... vib=13 lines=22 sec=2 estop=1
+[   2422.5 us] NODE> $VIB,13,C,212,300,141,738,1,0*0E20   <CRC OK>
+[  2500.0 us] ... vib=14 lines=23 sec=2 estop=1
+[   2553.2 us] NODE> $VIB,14,W,212,300,141,739,1,0*CD2C   <CRC OK>
+[  2600.0 us] ... vib=15 lines=24 sec=2 estop=1
+[  2700.0 us] ... vib=15 lines=24 sec=2 estop=1
+[   2713.8 us] NODE> $VIB,15,W,212,300,141,740,1,0*E73C   <CRC OK>
+[   2772.1 us] NODE> $SUM,16,64*5A18   <CRC OK>
+[   2780.1 us] NODE> DONE
+[  2800.0 us] ... vib=16 lines=27 sec=2 estop=1
+
+==========================================================================
+ APPLICATION 1: predictive-maintenance motor node
+==========================================================================
+   per  state   rms   peak  crest   temp   rate  flags
+     0      0 212   300    141    650         0      0  seq=0
+  1         0 212   300    141    652    2           0  seq=1
+  2         0 380   1800   473    655    3      1       seq=2
+  3         0 212   300    141    657    2           0  seq=3
+  4         0 459   650    141    660    3           0  seq=4
+  5         0 459   650    141    662    2           0  seq=5
+  6    1      459   650    141    665    3           0  seq=6
+  7    1      777   1100   141    668    3           0  seq=7
+  8    1      777   1100   141    728    60     2       seq=8
+  9    2      777   1100   141    731    3           0  seq=9
+  10   2      212   300    141    733    2           0  seq=10
+  11   2      367   1700   463    735    2      1       seq=11
+  12   2      212   300    141    737    2           0  seq=12
+  13   2      212   300    141    738    1           0  seq=13
+  14   1      212   300    141    739    1           0  seq=14
+  15   1      212   300    141    740    1           0  seq=15
+--------------------------------------------------------------------------
+  boot frame        : received
+  status reply       : received
+  emergency stop     : received ($ESTOP)
+  attack blocked     : YES ($SEC) (sec faults = 2)
+  summary            : received
+  CRC on all frames  : 24 checked, 0 bad
+==========================================================================
+ RESULT : PASS
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 218.270 ; gain = 0.000
+
+######## lock-step vs golden model (test_rv32i)
+test_rv32i: {'instructions': 7511, 'stores': 1705, 'exceptions': 10, 'interrupts': 306}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## lock-step vs golden model (test_security)
+test_security: {'instructions': 1988, 'stores': 367, 'exceptions': 1, 'shadow-stack traps': 1, 'interrupts': 63}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## lock-step vs golden model (test_custom)
+test_custom: {'instructions': 23627, 'stores': 434, 'exceptions': 3, 'interrupts': 1}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## lock-step vs golden model (test_ecc)
+test_ecc: {'instructions': 123, 'stores': 17, 'exceptions': 2}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## lock-step vs golden model (test_pmp)
+test_pmp: {'instructions': 228, 'stores': 27, 'exceptions': 8}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## lock-step vs golden model (sensor_avg)
+sensor_avg: {'instructions': 486, 'stores': 78}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## lock-step vs golden model (test_sec_strict)
+test_sec_strict: {'instructions': 1605, 'stores': 246, 'exceptions': 4, 'shadow-stack traps': 4}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## lock-step vs golden model (test_pmp_dd)
+test_pmp_dd: {'instructions': 528, 'stores': 100, 'exceptions': 10}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## lock-step vs golden model (test_wfi_isqrt)
+test_wfi_isqrt: {'instructions': 269, 'stores': 41, 'interrupts': 5}
+RESULT : PASS  (RTL == golden model, lock-step)
+
+
+######## random programs vs golden model (40, full CPU)
+================ RANDOM VERIFICATION SUMMARY ================
+  CPU build           : LOW_POWER = 1, CUSTOM_EXT = 1, ECC = 1, PMP = 1, SAPMU = 1
+  programs            : 40
+  instructions checked: 93732
+  exceptions checked  : 2410  (of which shadow-stack: 312)
+  interrupts checked  : 328
+  stores checked      : 10175
+  mismatches          : 0
+  time                : 121 s
+=============================================================
+RESULT : PASS
+
+
+######## random programs vs golden model (40, baseline CPU)
+================ RANDOM VERIFICATION SUMMARY ================
+  CPU build           : LOW_POWER = 0, CUSTOM_EXT = 0, ECC = 0, PMP = 0, SAPMU = 1
+  programs            : 40
+  instructions checked: 118855
+  exceptions checked  : 4934  (of which shadow-stack: 312)
+  interrupts checked  : 322
+  stores checked      : 10375
+  mismatches          : 0
+  time                : 124 s
+=============================================================
+RESULT : PASS
+
+
+######## random programs vs golden model (40, full CPU, SAPMU absent)
+================ RANDOM VERIFICATION SUMMARY ================
+  CPU build           : LOW_POWER = 1, CUSTOM_EXT = 1, ECC = 1, PMP = 1, SAPMU = 0
+  programs            : 40
+  instructions checked: 95677
+  exceptions checked  : 2602  (of which shadow-stack: 312)
+  interrupts checked  : 328
+  stores checked      : 10181
+  mismatches          : 0
+  time                : 129 s
+=============================================================
+RESULT : PASS
+
+
+===================== SUMMARY =====================
+  PASS   [cpu        ] adaptive_power_ctrl_tb
+  PASS   [cpu        ] alu_control_tb
+  PASS   [cpu        ] alu_operand_mux_tb
+  PASS   [cpu        ] alu_tb
+  PASS   [cpu        ] branch_unit_tb
+  PASS   [cpu        ] cpu_control_tb
+  PASS   [cpu        ] cpu_datapath_tb
+  PASS   [cpu        ] cpu_power_tb
+  PASS   [cpu        ] cpu_top_tb (test_rv32i)
+  PASS   [cpu        ] cpu_top_tb (test_security)
+  PASS   [cpu        ] cpu_top_tb (test_lowpower_cpu)
+  PASS   [cpu        ] cpu_top_tb (test_custom)
+  PASS   [cpu        ] cpu_top_tb (test_ecc)
+  PASS   [cpu        ] cpu_top_tb (test_pmp)
+  PASS   [cpu        ] cpu_top_tb (sensor_avg)
+  PASS   [cpu        ] cpu_top_tb (test_sapmu)
+  PASS   [cpu        ] cpu_top_tb (test_sec_strict)
+  PASS   [cpu        ] cpu_top_tb (test_pmp_dd)
+  PASS   [cpu        ] cpu_top_tb (test_wfi_isqrt)
+  PASS   [cpu        ] csr_unit_tb
+  PASS   [cpu        ] custom_unit_tb
+  PASS   [cpu        ] data_mem_tb
+  PASS   [cpu        ] ecc_fault_tb
+  PASS   [cpu        ] ecc_tb
+  PASS   [cpu        ] immediate_generator_tb
+  PASS   [cpu        ] instr_mem_tb
+  PASS   [cpu        ] isqrt_corner_tb
+  PASS   [cpu        ] load_store_unit_tb
+  PASS   [cpu        ] main_control_tb
+  PASS   [cpu        ] pc_select_mux_tb
+  PASS   [cpu        ] pc_tb
+  PASS   [cpu        ] pmp_unit_tb
+  PASS   [cpu        ] reg_file_tb
+  PASS   [cpu        ] security_strict_tb
+  PASS   [cpu        ] security_unit_tb
+  PASS   [cpu        ] wb_mux_tb
+  PASS   [peripherals] apb_bus_tb
+  PASS   [peripherals] gpio_apb_tb
+  PASS   [peripherals] gpio_safe_tb
+  PASS   [peripherals] intc_apb_tb
+  PASS   [peripherals] periph_subsystem_tb
+  PASS   [peripherals] spi_apb_tb
+  PASS   [peripherals] sync_fifo_tb
+  PASS   [peripherals] timer_adapt_tb
+  PASS   [peripherals] timer_apb_tb
+  PASS   [peripherals] uart_apb_tb
+  PASS   [soc        ] soc_top_tb (attack_demo)
+  PASS   [soc        ] soc_top_tb (soc_demo)
+  PASS   [soc        ] soc_top_tb (hello_uart)
+  PASS   [soc        ] soc_top_tb (blink_gpio)
+  PASS   [soc        ] soc_top_tb (timer_isr)
+  PASS   [soc        ] sapmu_soc_tb
+  FAIL   [app        ] app_bms_sapmu_tb
+  PASS   [app        ] app_bms_tb
+  PASS   [app        ] app_motor_sapmu_tb
+  PASS   [app        ] app_motor_tb
+  PASS   [golden     ] lock-step vs golden model (test_rv32i)
+  PASS   [golden     ] lock-step vs golden model (test_security)
+  PASS   [golden     ] lock-step vs golden model (test_custom)
+  PASS   [golden     ] lock-step vs golden model (test_ecc)
+  PASS   [golden     ] lock-step vs golden model (test_pmp)
+  PASS   [golden     ] lock-step vs golden model (sensor_avg)
+  PASS   [golden     ] lock-step vs golden model (test_sec_strict)
+  PASS   [golden     ] lock-step vs golden model (test_pmp_dd)
+  PASS   [golden     ] lock-step vs golden model (test_wfi_isqrt)
+  PASS   [golden     ] random programs vs golden model (40, full CPU)
+  PASS   [golden     ] random programs vs golden model (40, baseline CPU)
+  PASS   [golden     ] random programs vs golden model (40, full CPU, SAPMU absent)
+===================================================
+67/68 passed
