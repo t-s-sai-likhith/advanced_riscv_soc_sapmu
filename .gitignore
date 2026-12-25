@@ -1,0 +1,29 @@
+# Vivado / xsim generated
+.Xil/
+xsim.dir/
+*.jou
+*.pb
+*.wdb
+*.wcfg.bak
+webtalk*
+xelab.*
+xvlog.*
+xsim.*
+*.backup.*
+.cache/
+# Logs and temp
+*.log
+*.tmp
+*.swp
+Thumbs.db
+
+# Generated outputs and private manuscripts
+build/
+*.xpr
+__pycache__/
+*.pyc
+IEEE_Paper_Output/
+*.pdf
+*.docx
+*.pptx
+vivado_project/
